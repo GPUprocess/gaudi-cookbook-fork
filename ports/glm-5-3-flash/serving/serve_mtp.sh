@@ -43,9 +43,9 @@ exec vllm serve "$GLM53_MODEL_PATH" \
   --tensor-parallel-size 8 \
   --enable-expert-parallel \
   --dtype bfloat16 \
-  --max-model-len 32768 \
+  --max-model-len 1048576 \
   --max-num-seqs 32 \
-  --num-gpu-blocks-override 1280 \
+  --num-gpu-blocks-override 8192 \
   --max-num-batched-tokens 8192 \
   --max-cudagraph-capture-size 2048 \
   --enable-chunked-prefill \
