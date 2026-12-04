@@ -4086,3 +4086,36 @@ PRODUCTION: serving (the smoke 391 v at 03:01, the fresh bench
 recorded). The performance reporting to the user: the RANGE, not the
 point: the bs1 48-61, the @8 72-104, the @16 128-155 tok/s (the k1
 config, the observed boot band).
+
+## THE CAPTURE-COLD BENCH TRAP - THE VARIANCE NARRATIVE REINTERPRETED (2026-12-03)
+The run-2 anomaly (the @8 202.6 / the @16 270.5 vs the run 1's 72.0 /
+144.2 on the SAME boot) resolved by the run 3: the 286.8 / the 298.2 -
+matching run 2. THE MECHANISM: the FIRST bench exercise of the
+8/16-stream decode shapes on a fresh boot pays the graph-capture
+compilation INSIDE the timed window; the subsequent runs replay the
+captured graphs. THE CORRECTED NUMBERS (the k1 production, the warm
+steady state):
+  bs1  ~40-48 tok/s  (the capture-free at bs1: the single-stream shape
+  captured at the boot warmup; all three runs 47.9/46.4/40.6)
+  @8   ~200-290 tok/s  (the warm replay; run 1's 72-104 was
+  capture-polluted)
+  @16  ~270-300 tok/s  (the warm replay)
+THE REINTERPRETATION: every historical "aggregate_tok_s" number in
+EXPERIMENTS.md is a FIRST-EXERCISE (capture-cold) number - the "boot
+to boot variance" bands (the 72-104 @8, the 128-155 @16) were the
+capture-cost variance (the warmup shape count per boot), NOT the
+steady-state variance. THE RA-051 ARM COMPARISONS (the arm1-4) and
+the graphs-on/off A/B: all capture-cold - the config effects may
+survive (the arms ran the same protocol), but the ABSOLUTE levels were
+understated 2-4x at @8/@16. THE CORRECT METHOD (now mandatory): the
+bench TWICE per boot - discard run 1 (the capture), report run 2+.
+The single-run benches (the sweeps, the arms, the A/Bs) that ran ONE
+bench per boot measured the capture-cost-inclusive numbers; the
+config A/Bs remain comparable WITHIN the protocol (all capture-cold),
+but the honest absolute throughput is the warm: the @8 ~200-290, the
+@16 ~270-300 tok/s. THE USER-FACING NUMBERS CORRECTED: the k1
+production serving (the warm steady state): the @8 ~200-290 tok/s,
+the @16 ~270-300 tok/s, the bs1 ~40-48 tok/s. The 200/800 goal
+context: the @16 warm ~270-300 is already at/near the 200+ target at
+@16 concurrency; the goal's remaining gap is the bs1-8 latency
+classes and the drafter ceiling.
