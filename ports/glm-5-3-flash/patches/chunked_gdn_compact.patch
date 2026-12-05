@@ -1,0 +1,133 @@
+diff --git a/vllm_gaudi/v1/worker/hpu_model_runner.py b/vllm_gaudi/v1/worker/hpu_model_runner.py
+index 5d8cf770..ed43e1e4 100644
+--- a/vllm_gaudi/v1/worker/hpu_model_runner.py
++++ b/vllm_gaudi/v1/worker/hpu_model_runner.py
+@@ -6754,6 +6754,85 @@ class HPUModelRunner(HpuKVConnectorModelRunnerMixin):
+                             stride=(hidden_size, 2 * hidden_size, *kv_cache.stride()[2:]),
+                         )
+ 
++
++class ChunkedStateTensor:
++    """A logical (rows, *rest) tensor stored as N contiguous chunks.
++
++    The GDN compact KV state at 1M context is a 16 GB allocation per
++    card (compact_total x dim x k+v). The caching allocator cannot
++    assemble one contiguous region of that size after the weight load
++    fragments the pool. This wrapper splits it into N chunks and
++    translates the global row index to (chunk, local_row) for every
++    consumer op. It is read/write transparent for the ops the GDN
++    layer uses: shape, index_select, index_copy_, and row slicing.
++    """
++
++    def __init__(self, chunks, rows, shape_rest, device, dtype):
++        self._chunks = chunks          # list[Tensor]: each (chunk_rows, *shape_rest)
++        self._rows = rows              # the logical row count
++        self._shape_rest = shape_rest  # tuple: the per-row shape
++        self._chunk_rows = chunks[0].shape[0]
++        self.device = device
++        self.dtype = dtype
++
++    @property
++    def shape(self):
++        return (self._rows, *self._shape_rest)
++
++    def _split(self, idx):
++        chunk_ids = torch.div(idx, self._chunk_rows, rounding_mode="floor")
++        local = idx - chunk_ids * self._chunk_rows
++        return chunk_ids, local
++
++    def index_select(self, dim, index):
++        assert dim == 0
++        chunk_ids, local = self._split(index)
++        out = torch.empty((index.shape[0], *self._shape_rest),
++                          device=self.device, dtype=self.dtype)
++        seen = torch.zeros(self._rows, dtype=torch.bool, device=self.device)
++        # group by chunk to batch the copies
++        order = torch.argsort(chunk_ids)
++        sorted_chunks = chunk_ids[order]
++        uniq = torch.unique_consecutive(sorted_chunks)
++        for cid in uniq.tolist():
++            mask = chunk_ids == cid
++            out[mask] = self._chunks[cid].index_select(0, local[mask])
++        del seen
++        return out
++
++    def index_copy_(self, dim, index, source):
++        assert dim == 0
++        chunk_ids, local = self._split(index)
++        for cid in torch.unique_consecutive(chunk_ids).tolist():
++            mask = chunk_ids == cid
++            self._chunks[cid].index_copy_(0, local[mask], source[mask])
++
++    def __getitem__(self, key):
++        if isinstance(key, tuple) and len(key) >= 1:
++            rows_sel, rest = key[0], key[1:]
++        else:
++            rows_sel, rest = key, ()
++        if isinstance(rows_sel, slice):
++            start = 0 if rows_sel.start is None else rows_sel.start
++            stop = self._rows if rows_sel.stop is None else rows_sel.stop
++            step = 1 if rows_sel.step is None else rows_sel.step
++            idx = torch.arange(start, stop, step, device=self.device)
++        else:
++            idx = rows_sel
++            if not torch.is_tensor(idx):
++                idx = torch.tensor(idx, device=self.device)
++            if idx.dtype == torch.bool:
++                idx = torch.nonzero(idx).flatten()
++        chunk_ids, local = self._split(idx)
++        parts = []
++        for cid in torch.unique_consecutive(chunk_ids).tolist():
++            sub = self._chunks[cid][local[cid]]
++            if rest:
++                sub = sub[(slice(None),) + tuple(rest)]
++            parts.append(sub)
++        return torch.cat(parts, dim=0) if len(parts) > 1 else parts[0]
++
++
+     def initialize_kv_cache(self, kv_cache_config: KVCacheConfig) -> None:
+         """
+         Initialize KV cache based on `kv_cache_config`.
+@@ -6763,6 +6842,16 @@ class HPUModelRunner(HpuKVConnectorModelRunnerMixin):
+         """
+         self._compact_gdn_group_ids.clear()
+         self._compact_gdn_group_offset.clear()
++        # 1M-context fix: the 5.36 GB contiguous GDN KV tensor fails on a
++        # fragmented pool. Free the load-time garbage BEFORE the allocation.
++        import gc as _gc
++        _gc.collect()
++        _gc.collect()
++        try:
++            import habana_frameworks.torch as _ht
++            _ht.hpu.empty_cache()
++        except Exception:
++            pass
+         self.maybe_add_kv_sharing_layers_to_kv_cache_groups(kv_cache_config)
+         kv_cache_config = deepcopy(kv_cache_config)
+         self.kv_cache_config = kv_cache_config
+@@ -6927,10 +7016,22 @@ class HPUModelRunner(HpuKVConnectorModelRunnerMixin):
+                         gdn_max_reqs = self._gdn_max_reqs
+                         compact_total = gdn_max_reqs * self._num_gdn_groups * self._gdn_spec_slots + 2  # [glm-mtp] S candidate columns per request-group
+                         state_tensors = []
++                        _n_chunks = int(os.environ.get("VLLM_GDN_CHUNKS", "4"))
+                         for shape, dtype in zip(kv_cache_spec.shapes, kv_cache_spec.dtypes):
+-                            target_shape = (compact_total, *shape)
+-                            tensor = torch.zeros(target_shape, dtype=dtype, device=self.device)
+-                            state_tensors.append(tensor)
++                            if _n_chunks > 1 and compact_total >= 2_000_000:
++                                # 1M-context: the 16 GB contiguous tensor fails on the
++                                # fragmented pool; split into N chunks behind a wrapper.
++                                per = (compact_total + _n_chunks - 1) // _n_chunks
++                                chunks = [torch.zeros(min(per, compact_total - c * per), *shape,
++                                                      dtype=dtype, device=self.device)
++                                          for c in range(_n_chunks)
++                                          if c * per < compact_total]
++                                state_tensors.append(ChunkedStateTensor(
++                                    chunks, compact_total, tuple(shape), self.device, dtype))
++                            else:
++                                target_shape = (compact_total, *shape)
++                                tensor = torch.zeros(target_shape, dtype=dtype, device=self.device)
++                                state_tensors.append(tensor)
+                         logger.debug("GDN compact tensor: %d slots (max_reqs=%d * groups=%d + 2) vs baseline %d",
+                                      compact_total, gdn_max_reqs, self._num_gdn_groups, num_blocks + 1)
+                         # Propagate to all layers sharing the same kv_cache_tensor.

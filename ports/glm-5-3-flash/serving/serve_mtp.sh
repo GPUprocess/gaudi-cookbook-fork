@@ -43,13 +43,13 @@ exec vllm serve "$GLM53_MODEL_PATH" \
   --tensor-parallel-size 8 \
   --enable-expert-parallel \
   --dtype bfloat16 \
-  --max-model-len 1048576 \
+  --max-model-len 524288 \
   --max-num-seqs 32 \
-  --num-gpu-blocks-override 8192 \
+  --num-gpu-blocks-override 4096 \
   --max-num-batched-tokens 8192 \
   --max-cudagraph-capture-size 2048 \
   --enable-chunked-prefill \
-  --gpu-memory-utilization 0.82 \
+  --gpu-memory-utilization 0.90 \
   --no-enable-prefix-caching --limit-mm-per-prompt "{\"image\": 4}" \
   --reasoning-parser glm47 --tool-call-parser glm47 --enable-auto-tool-choice \
   --trust-remote-code \
