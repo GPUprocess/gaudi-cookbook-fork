@@ -7,6 +7,8 @@
 
 **Status legend:** `VERIFIED` (read from source/production and confirmed) · `NOT IMPLEMENTED` (designed, not built) · `REQUIRES HUMAN APPROVAL` (design decision needed) · `BLOCKED` (awaiting that approval).
 
+> **⚠ CORRECTION (2026-12-05, superseding §9's physics framing):** GLM-5.3-Flash is a **MoE** (288 routed + 1 shared/layer, **320B total / 18B active per token**, top-**8 of 288** routed experts per token). The `EXP-PHYS` claim that the fused-MoE "reads **all** local experts every step" (→ ~119 tok/s single-stream ceiling) is a **theoretical model, UNVERIFIED** — not a measurement. The **~119 tok/s ceiling must not be stated as fact.** This is now the authoritative open question **BN-001** in `research/bottlenecks/REGISTER.md` (dense vs. sparse expert reads), to be resolved by **measurement** (decode step latency vs. batch size), not theory. §9 below should be read as *conditional on the EXP-PHYS dense-read assumption*, which is unverified.
+
 ---
 
 ## 0. Executive summary
@@ -156,9 +158,9 @@ IDLE -> LOCKED -> BOOTING -> READY -> BENCHING -> RESTORING -> IDLE
 
 ---
 
-## 9. Performance-target gap analysis — VERIFIED (physics) + NEW proposal
+## 9. Performance-target gap analysis — CONDITIONAL on the unverified EXP-PHYS dense-read assumption (see BN-001) + NEW proposal
 
-**The bottleneck (fork's verified EXP-PHYS, 2026-11-08):** the stock fused-MoE reads **all** local experts' weights every step → **38.1 GB/card/step (304 GB total, FP8) → 15.5 ms/step, batch-independent** — a hard HBM-bandwidth floor on the decode step.
+**The bottleneck hypothesis (fork's EXP-PHYS, 2026-11-08 — a THEORETICAL model, UNVERIFIED):** the stock fused-MoE reads **all** local experts' weights every step → **38.1 GB/card/step (304 GB total, FP8) → 15.5 ms/step, batch-independent** — a hard HBM-bandwidth floor on the decode step. **This is an assumption, not a measurement:** the model is a sparse MoE (18B of 320B active per token, 8 of 288 routed experts), so if the kernel reads only the active experts the floor is far smaller and the ceiling higher. **The whole §9 analysis is conditional on the dense-read assumption.** Resolve it via **BN-001** (measure decode step latency vs. batch size; batch-independence ⇒ dense floor, batch-scaling ⇒ sparse reads). Do **not** quote the ~119 tok/s single-stream ceiling as fact until then.
 
 **Roofline (measured vs physics):**
 

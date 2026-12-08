@@ -11,6 +11,24 @@ write-up; **repo** = files under `ports/glm-5-3-flash/` in this repository.
 
 ---
 
+## S. Session 1 — FULL-STATE AUDIT + PRODUCTION RECOVERY (autonomous; HIGHEST PRIORITY)
+
+- **S1-01 Session 1** — `READY` (staged 2026-12-07, A5.6; full task record: `docs/SESSION1_TASK_RECORD.md`).
+  **Thread A (first):** restore G2 vLLM serving. Incident: `PT_DEVMEM Allocation failed` in
+  `initialize_kv_cache`; stuck `VLLM::EngineCore` + `resource_tracker`. Owner pre-approval (A5.5):
+  kill the stuck EngineCore/resource_tracker + `hl-smi -r` if HBM state does not clear; host reboot /
+  IPMI power / boot-script changes remain **GATED**. **Thread B:** full-state audit (read-only) —
+  /data/glm53, cron, services, HPU state (`hl-smi`), fork git state, EXPERIMENTS.md + docs + research
+  trees, VM (Turnstone personas + skills, MCP, observability, MLflow); cross-check documented claims
+  vs live state → discrepancy list; rerun the GaudiGrimoire battery; the **BN-001 fork-source check**
+  (does the fork's fused-MoE inherit the dense pass? does the gather path exist/apply?).
+  **Deliverables:** STATE_OF_THE_WORLD report (fork, sanitized), incident resolution status,
+  discrepancy list, register deltas, `research/sessions/SESSIONS.md` first entry, Session 2
+  recommendation. **Acceptance checklist (7 items, in `docs/SESSION1_TASK_RECORD.md`):** W4-LIVE
+  spawn (verify model + skills), live Master mirror read via Turnstone tools, live MCP call by an
+  agent, in-container SSH to G2, Thread A under pre-approval, BN-001 fork-source check, SESSIONS.md
+  first entry.
+
 ## A. MTP — multi-token prediction and speculative decoding
 
 - **A001 Reproduce the existing MTP=1 improvement** — `WORKING`.

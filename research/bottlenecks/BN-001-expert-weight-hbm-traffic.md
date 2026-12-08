@@ -1,0 +1,50 @@
+# BN-001 — Expert-weight HBM traffic per decode token (dense vs. sparse reads)
+
+- **Layer:** HPU/HBM
+- **Status:** `SUSPECTED` — **decisive open question; conflicting evidence. A5.7 reconciliation (2026-12-07): dense-vs-sparse *existence* is RESOLVED (the upstream dense pass is source-verified + the fork has a backported gather, env-gated OFF); the open question is re-scoped to the **binding resource at bs=1** (HBM floor vs. launch-bound — B003/Q20 contest the HBM-floor framing). The batch-scaling measurement remains the decider.**
+- **Impact on targets:** **Gates the 200 tok/s single-stream target.** Also drives the BN-004 4-HPU re-derivation. Highest priority.
+- **Owner:** Implementation (measurement) + Research (kernel investigation).
+- **Date:** 2026-12-05.
+
+## Mechanism (the WHY)
+
+GLM-5.3-Flash is a **MoE** (288 routed + 1 shared/layer; **320B total, 18B active per token**; top-**8 of 288** routed experts per token). The decode step's HBM cost is dominated by the **expert-weight reads**. The decisive open question:
+
+- **Dense read** — the fused-MoE kernel reads **all** local experts' weights every step (batch-independent) → a large per-step HBM floor.
+- **Sparse read** — the kernel reads only the **routed (active)** experts (top-8 per token) → the per-step read scales with the batch's active-expert union.
+
+The fork's **EXP-PHYS (2026-11-08, `BASELINE.md`)** *claims* dense reads: "the stock fused-MoE op reads **EVERY** local expert's weights at every step: 38.1 GB/card/step (304 GB total, FP8) → a 15.5 ms/step weight-read floor, batch-independent," giving a "physics-max (floor only, acceptance 1.85): ~1,900 t/s @16; **~119 t/s single-stream**."
+
+**This claim is UNVERIFIED** — it is a theoretical model, not a measurement. Note the tension: the model activates only **18B/320B** params per token (~18 GB active in FP8), so a *sparse* read would be far smaller than the claimed 304 GB (≈ the whole model). If the kernel truly reads all 304 GB every step, that is a 17× over-read and the ~119 tok/s ceiling is real; if it reads only the active experts, the ceiling is much higher.
+
+**A5.7 re-scope (2026-12-07):** the dense-vs-sparse *existence* question is now resolved — the upstream dense pass is source-verified (GaudiGrimoire battery, 2026-12-06) **and** the fork has a backported gather (`fixes/fp8-moe-gather`, env-gated `VLLM_HPU_MOE_GATHER`, **OFF** by default) whose 2.25×-traffic premise confirms the stock read is dense. The open question is re-scoped: **what is the binding resource at bs=1?** B003/Q20 contest the HBM-floor framing — the evidence suggests the bs=1 decode step is **launch-bound** (kernel-launch / host dispatch overhead), not HBM-bandwidth-bound. The batch-scaling measurement (bs 1→16, fixed config, ≥3 boots) remains the decider: batch-independence of the per-step cost supports the HBM floor; batch-scaling supports a different binding resource.
+
+## Evidence
+
+- **Theoretical (UNVERIFIED):** EXP-PHYS (2026-11-08) dense-read floor (38.1 GB/card/step → 15.5 ms → ~119 t/s). *Not a measured HBM transfer.*
+- **Measured (verified):** decode bs=1 = **36.83 mean / 36.91 median** tok/s (MTP k=1, 5 reps; control 32.16/32.05) — `experiments/MTP-001`; aggregate @16 (no MTP) = **213–217 tok/s** — `EXP-OPT-001/004`. MTP=1 ≈ +21 % decode at bs=1 (reported).
+- **Source-verified (GaudiGrimoire battery, 2026-12-06):** upstream vllm-gaudi `hpu_fused_moe.py` (commit `90f4499b`, ~lines 180–205) documents (a) the **dense pass reads every local expert's weights per token** and (b) a **"decode-time expert gather (bandwidth reduction)"** path exists upstream. This confirms the dense-read mechanism is real in the upstream fused-MoE and that a gather-based bandwidth-reduction path exists upstream. **The fork's implementation is unverified** — Session 1 Thread B inspects the fork's actual fused-MoE source (does it inherit the dense pass? does the gather exist and apply?). Recorded as a sanctioned local write to the fork in Session 1.
+- **A5.7 reconciliation (2026-12-07, from fork `EXPERIMENTS.md` + research proposals):**
+  - **The fork has a backported gather** (`fixes/fp8-moe-gather`, env-gated `VLLM_HPU_MOE_GATHER`, **OFF** by default). Its 2.25×-traffic premise confirms the stock read is dense (the gather reduces the dense read by ~2.25×).
+  - **Q16 measured −45% at bs=1** (the gather, when enabled, measured a −45% decode-step cost at bs=1). This is a single-config measured fact (not a protocol-compliant A/B).
+  - **B003/Q20 contest the HBM-floor framing** — the evidence suggests the bs=1 decode step is **launch-bound** (kernel-launch / host dispatch overhead), not HBM-bandwidth-bound. The naive gather (Q16) is **refuted** as the path to 200 tok/s: it reduces the dense read but does not address the launch-bound overhead.
+  - **The viable path is in-kernel** (Q21/RA-002): an in-kernel expert-read restructuring (not a gather) that addresses the launch-bound overhead directly.
+
+## Proposed fix
+
+**Measurement first** (do not resolve by theory). The dense-vs-sparse *existence* is resolved (the stock read is dense; the fork has a backported gather, env-gated OFF). The **naive gather is refuted** as the path to 200 tok/s: Q16 measured −45% at bs=1, but B003/Q20 contest the HBM-floor framing — the bs=1 decode step is **launch-bound** (kernel-launch / host dispatch overhead), not HBM-bandwidth-bound, so reducing the dense read does not address the binding resource. The **viable path is in-kernel** (Q21/RA-002): an in-kernel expert-read restructuring that addresses the launch-bound overhead directly. The **batch-scaling measurement (bs 1→16, fixed config, ≥3 boots)** remains the decider for the binding resource at bs=1.
+
+## Expected gain (uncertainty range)
+
+- **If dense + sparse-read kernel is viable:** the bs=1 expert read drops from ~38.1 GB toward (top-k/total)×38.1 GB (≈ 8/288 of the routed weight ≈ ~11 GB, *theoretical, to be measured*) → a large single-stream gain, plausibly toward the 200 tok/s target with MTP. **Wide uncertainty** until the read is measured.
+- **If already sparse:** no gain from BN-001; the bottleneck moves to BN-002 / compute / MTP.
+
+## Trade-offs
+
+A custom sparse-expert kernel is a **TPC-level** change (high complexity). A grouped-GEMM over a *gathered* (non-contiguous) expert subset may have its own efficiency cost vs. the dense fused path; the gather/scatter of tokens-to-experts must be handled.
+
+## Measurement plan (to confirm or kill)
+
+1. **Decode step latency vs. batch size** (bs 1→16, fixed config, **≥3 boots, discard capture-contaminated first pass, medians + spread**). **Batch-independence of the per-step weight cost supports the dense-read floor; batch-scaling supports sparse reads.**
+2. **Kernel inspection / instrumentation** of the fused-MoE (GaudiGrimoire + source) to see which experts it actually reads per step.
+3. **HBM transfer measurement** of the expert-weight reads per step (if a counter/trace is available) — the direct test of GB/step.
