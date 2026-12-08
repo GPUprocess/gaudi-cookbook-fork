@@ -1,10 +1,10 @@
 # BN-004 — 4-HPU final deployment gap
 
 - **Layer:** HPU/HBM
-- **Status:** `SUSPECTED`
+- **Status:** `CONFIRMED` (A5.8: owner decision SETTLED — 4-HPU is the final target; 8-HPU is the dev upper bound)
 - **Impact on targets:** **all targets must be re-derived for 4 HPUs**; the 8-HPU numbers are an upper bound, not the deployment number.
 - **Owner:** Implementation. **Date:** 2026-12-05.
-- **Note:** the owner's 4-HPU deployment question is still **open** (parked here). The answer changes how much weight the agents should give this.
+- **Note (A5.8):** the owner's 4-HPU deployment question is **SETTLED** — 4-HPU is the final target; 8-HPU is the dev upper bound. The targets (200 t/s @bs1 / 800 t/s @16) are defined on the 4-HPU config.
 
 ## Mechanism (the WHY)
 
@@ -15,8 +15,11 @@ So every target (200 tok/s bs=1, 800 tok/s @16, prefill) is **materially harder 
 
 ## Evidence
 
+- **A5.8 (2026-12-08, owner decision SETTLED):** 4-HPU is the final target; 8-HPU is the dev upper bound. The targets (200 t/s @bs1 / 800 t/s @16) are defined on the 4-HPU config. TP8 numbers are dev upper bounds, never target claims.
+- **Q14 measured TP4 figures (standing reference, from `EXPERIMENTS.md`):** decode bs=1 **33.26** (TP4) vs **37.44** (TP8); aggregate @16 **113.5** (TP4) vs **126.7** (TP8); accuracy **PASS**; **TP4 KV constraint:** override 1280 OOMs (the TP4 KV pool cannot fit 1280 blocks).
+- **TP4 prefill gap:** TP4 prefill is **19% of TP8 @2K** (the TP4 prefill is the weakest metric; optimization priority goes to levers that carry to TP4).
+- **Optimization priority:** levers that carry to TP4 (Q21 kernels, Q01 draft graphs, bucket pinning) with **periodic TP4 validation boots** (not just TP8).
 - **Theoretical (derived):** the per-card weight scaling from the 8→4 HPU partition.
-- **A5.7 reconciliation (2026-12-07, from fork `EXPERIMENTS.md`):** **Q14 measured a 4-HPU config** — the "no 4-HPU measurement exists yet" claim is now **superseded**. Q14's measured figures + constraints are recorded in `EXPERIMENTS.md` (the 4-HPU run's single-stream + aggregate numbers, the memory constraints, and the TP4/EP partition details). **RA-005** (the 4-HPU research proposal) is **delivered**; the owner's 4-HPU deployment decision is **pending** (it changes how much weight the agents should give this entry).
 - **Source-verified:** the current 8-HPU config (TP8+EP) and the 96 GB/card HBM.
 
 ## Proposed fix
@@ -27,7 +30,7 @@ So every target (200 tok/s bs=1, 800 tok/s @16, prefill) is **materially harder 
 
 ## Expected gain (uncertainty range)
 
-Not a "gain" — a **constraint**. The 4-HPU numbers will be lower than 8-HPU (single-stream likely ~halved or worse from the doubled weight-read floor; aggregate ~halved). **Unmeasured** until a 4-HPU run.
+Not a "gain" — a **constraint** (now measured). Q14's measured TP4 figures: decode bs=1 33.26 (TP4) vs 37.44 (TP8) — ~11% lower; aggregate @16 113.5 (TP4) vs 126.7 (TP8) — ~11% lower. The TP4 prefill gap is larger (19% of TP8 @2K). The 4-HPU targets (200 bs=1 / 800 @16) require ~6× / ~7× improvement over the current TP4 figures.
 
 ## Trade-offs
 

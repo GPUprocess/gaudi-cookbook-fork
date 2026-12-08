@@ -1,4 +1,5 @@
 # Performance Snapshot — <YYYY-MM-DD>
+> **Target definition (A5.8, binding):** Targets (200 bs=1 / 800 @16) are measured on the **4-HPU config**; TP8 numbers are dev upper bounds, never target claims.
 
 > Fill in by the Implementation agent each session. Every number needs its protocol.
 > No number without boots/passes/git-SHA/config. Mark `theoretical` or `unmeasured` where applicable.
