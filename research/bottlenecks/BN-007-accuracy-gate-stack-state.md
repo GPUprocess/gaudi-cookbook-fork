@@ -37,3 +37,34 @@ Same-boot A/B pairs require **two configs on one boot** (the candidate + the bas
 
 1. **Run Q15's exclusion sequence** (isolate the stack-state variables that affect the gate's result).
 2. **Test the same-boot A/B pair** (the candidate + the baseline on the same boot, with the same stack state) and compare to the cross-boot A/B (the candidate on one boot, the baseline on another). If the same-boot A/B gives a more stable gate result, the stack-state-sensitivity hypothesis is confirmed.
+
+## Accuracy taxonomy mapping (A7)
+
+The accuracy gate is **four distinct axes** (the Reviewer's ACCURACY TAXONOMY; every accuracy
+verdict names its axis). Mapping them onto this open question:
+
+- **Axis 1 (functional correctness) + Axis 2 (numerical equivalence):** Q01's 97.5% gate
+  failure (the R003 deterministic flip) was an **axis-1/2 (equivalence) failure surfacing
+  through the axis-3 gate** — the engine produced incoherent / non-greedy outputs (an
+  equivalence break), and the general 0.5-pp suite (axis 3) reported it as a large aggregate
+  regression. The axis-3 suite is a *screening* gate; it caught the equivalence break, but
+  the root cause lives on axis 1/2.
+- **Axis 3 (model quality — the 0.5-pp suite):** a screening gate, not a statistical
+  guarantee (honesty rule). This is the axis that is **stack-state-sensitive** (the subject
+  of this entry): it requires identical stack state (same-boot A/B) to be comparable.
+- **Axis 4 (performance regression):** has its own significance gate (the multi-boot
+  protocol, effect vs boot spread) — a separate axis from the accuracy axes.
+
+**The Q15 exclusion sequence must now define, per lever class:**
+- **which axis each gate exercises** — a functional change → axis 1/2; a numerical / MTP
+  change → axis 2 primarily (the primary gate) + axis 3; a model-quality change → axis 3;
+  a performance change → axis 4;
+- **what "same-boot A/B" means for that axis** — **deterministic axes (1/2) can compare
+  in-process** (no re-boot needed when the outputs are deterministic); **axis 3 requires
+  identical stack state** (same-boot A/B); **axis 4 has its own significance gate** (the
+  multi-boot protocol, not a same-boot requirement).
+
+This refines the "same-boot A/B pairs" gate policy: it applies to **axis 3** (the
+stack-state-sensitive model-quality suite); deterministic axes (1/2) are cheaper
+(in-process comparison), and axis 4 is governed separately. Q15's exclusion sequence should
+be organized per lever class along this axis decomposition.
