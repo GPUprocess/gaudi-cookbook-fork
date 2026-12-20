@@ -24,7 +24,21 @@ The bat-and-ball reasoning item in suite v1: the expected answer is "5", the mod
 Pre-flight (no boot):
 1. Read + quote the suite_v1.jsonl R003 item on G2.
 2. git-diff the deployed mtp.py vs 719f5bd - any non-gated trace into the k=1 path = candidate finding.
-3. check RA... [SUMMARY TRUNCATED HERE - full protocol text pending relay; remaining P-A steps to be appended verbatim when relayed]
+3. check RA... [see the 2.4-2.5 appendix below; final P-A step remains pending relay]
 
 ## P-B T7 decision pack (6.4 - OWNER-GATED)
 [Content pending relay. The pack is an evidence-only deliverable informing the owner's T7 tie-aware policy decision; it is NEVER adopted by Implementation.]
+
+
+## 2.4 Acceptance criteria (appendix)
+- "R003 not flipped by this change" = treatment probe returns the SAME ANSWER TEXT as the control arm's probe (and, if both are "5", the top-2 logprobs agree within measurement noise). NOT "returns the expected answer" - *expected* is a trap-item concept; the gate compares arms.
+- "Flipped" = the answer differs from the control arm IN EITHER DIRECTION. A move "10"->"5" is a numerics-affecting change (gate-relevant, must be reported as such), NOT a pass - even though it looks like an "improvement".
+- Suite gate: candidate vs control on suite v1, same window, <= +0.5 pp. Under the strict gate a single-item flip = -2.5 pp = FAIL; under T7 (if the owner adopts it) a flip is excused iff the MEASURED top-2 gap < 1.0 nat AND the item is on the audited trap list (RA-018:203).
+
+## 2.5 Decision tree (appendix)
+pre-flight (no boot): read suite_v1.jsonl R003 item; git-diff mtp.py vs 719f5bd (any non-gated trace into k=1 path = candidate finding); check RA-051/B0 (if B0 already recorded R003 on bf16 KV, drop A2); confirm Session-3 landed (control arm = POST-Session-3 ratified config).
+-> Boot A0 (ratified prod-ref as-is; R003 probe 5 reps + suite v1 5 reps + top-2 gaps)
+   - A0 == "10" (expected) -> Boot A1 (mtp.py = pure 719f5bd, everything else byte-identical)
+       - A1 != A0 -> K2: cand (a) REOPENS - gated-off wiring touches numerics = high-value finding; bisect the mtp.py diff
+       - A1 == A0 == "10" -> K3: cand (a) EXCLUDED on the ratified window; residual = cand (d) TP8-shaping/stack-state chaos; unlock moves to the gate policy (T7 or same-boot-family controls) = BN-007 resolution, unblocks the Register
+   - A0 == "5" -> K1 TRIP: baseline side drifted since 11-13; STOP; re-derive the cont[TEXT TRUNCATED IN TRANSIT - remainder pending re-send; do not reconstruct]

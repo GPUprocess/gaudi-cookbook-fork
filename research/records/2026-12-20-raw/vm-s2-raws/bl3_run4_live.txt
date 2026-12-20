@@ -1,0 +1,22 @@
+=== LIVE INSTRUMENTS MID-DECODE (@16 lane should be active) ===
+0, 68656 MiB, 23 %, 69 %, 38 C, 143 W, 1650 MHz
+1, 68696 MiB, 26 %, 69 %, 40 C, 160 W, 1650 MHz
+2, 68697 MiB, 24 %, 69 %, 39 C, 158 W, 1650 MHz
+3, 68626 MiB, 25 %, 69 %, 37 C, 156 W, 1650 MHz
+4, 68822 MiB, 0 %, 70 %, 36 C, 143 W, 1650 MHz
+5, 68659 MiB, 0 %, 69 %, 33 C, 154 W, 1650 MHz
+6, 68728 MiB, 25 %, 69 %, 32 C, 158 W, 1650 MHz
+7, 68630 MiB, 23 %, 69 %, 36 C, 142 W, 1650 MHz
+=== throttle reasons ===
+0, 1004467305 nsec, 0 nsec
+1, 1183683849 nsec, 0 nsec
+2, 1336864794 nsec, 0 nsec
+3, 1784547593 nsec, 0 nsec
+4, 1562148190 nsec, 0 nsec
+5, 1183911522 nsec, 0 nsec
+6, 2015926093 nsec, 0 nsec
+7, 1673851652 nsec, 0 nsec
+=== RUN4 RESULT ===
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+IndexError: list index out of range

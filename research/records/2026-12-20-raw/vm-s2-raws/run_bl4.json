@@ -1,0 +1,24 @@
+{
+  "run": {
+    "info": {
+      "run_uuid": "d0be88e3e9884e1296dbadc1de8755d7",
+      "experiment_id": "4",
+      "run_name": "aged-pug-675",
+      "user_id": "",
+      "status": "RUNNING",
+      "start_time": 1797726232000,
+      "artifact_uri": "mlflow-artifacts:/4/d0be88e3e9884e1296dbadc1de8755d7/artifacts",
+      "lifecycle_stage": "active",
+      "run_id": "d0be88e3e9884e1296dbadc1de8755d7"
+    },
+    "data": {
+      "tags": [
+        {
+          "key": "mlflow.runName",
+          "value": "aged-pug-675"
+        }
+      ]
+    },
+    "inputs": {}
+  }
+}

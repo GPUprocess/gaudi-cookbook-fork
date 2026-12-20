@@ -33,3 +33,7 @@ A faster-load / pre-staged-checkpoint change touches the boot path (production-a
 ## Measurement plan (to confirm the split)
 
 Time the boot phases separately (model load vs. graph capture) to know which dominates the 25–45 min.
+
+## Session-2 delta (verdict C4, 2026-12-20) - CONFIRMED, strengthened
+
+The within-boot capture ramp reproduced 4x independently (cold @16 = 128.7 / 129.1 / 128.2 / 128.5 across 4 boots). Session-3 refinement: with SKIP_WARMUP=true there are NO graph-capture log lines in the bench windows at all - the first-use cost is lazy recipe COMPILATION/warm-up (19 decode + 6 prompt configs x8 workers, paid inside the discarded pre-warm pass by design). Evidence: snapshot perf-2026-12-19.md + perf-2026-12-20-session3.md; MLflow exp 4.

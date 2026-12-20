@@ -1,0 +1,7 @@
+health 200
+decode_bs1 33.7
+decode_bs1_rep 33.8
+decode_8streams 225.7
+decode_16streams 291.3
+ttft_4k 1.31
+ttft_32k 5.51

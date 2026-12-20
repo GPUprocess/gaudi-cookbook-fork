@@ -1,0 +1,24 @@
+{
+  "run": {
+    "info": {
+      "run_uuid": "adcf5f40d9184df58ea063aa7f5ed007",
+      "experiment_id": "4",
+      "run_name": "merciful-panda-465",
+      "user_id": "",
+      "status": "RUNNING",
+      "start_time": 1797710489000,
+      "artifact_uri": "mlflow-artifacts:/4/adcf5f40d9184df58ea063aa7f5ed007/artifacts",
+      "lifecycle_stage": "active",
+      "run_id": "adcf5f40d9184df58ea063aa7f5ed007"
+    },
+    "data": {
+      "tags": [
+        {
+          "key": "mlflow.runName",
+          "value": "merciful-panda-465"
+        }
+      ]
+    },
+    "inputs": {}
+  }
+}

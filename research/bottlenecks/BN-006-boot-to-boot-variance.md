@@ -42,3 +42,7 @@ ESCALATED to its own open instability entry (Register note added). @8 has at lea
 nor by lane order. bs1 remained flat through every arm (36.7-39.1 across all 4 boots). The @16 band
 (~249 vs ~380-392) shares the same open mechanism space (H2/H3/H4). Evidence: snapshot
 perf-2026-12-20-session3.md; MLflow run 7854e1a2701a461e8c825882fab1d98c.
+
+## Session-2 delta (verdict C4, 2026-12-20) - CONFIRMED, extended
+
+Boot spread this session: bs1 32.7-35.4 (~+/-4%); @16 pre-shift 281.9-291.3 (2 boots, tight). PLUS a NEW unexplained mode: the @16 band-shift (209 -> 382 within boot3, repeated 384.3/383.8 across boots 3-4; the prose tool did NOT inherit it; bs1 unaffected; no persistent Synapse cache found). Mechanism OPEN; do NOT promote, do NOT quote as a baseline. Session-3 (2026-12-20): the isolation arm measured @8 UNSTABLE in isolation -> the aggregate-band instability escalated to BN-008 (the @16 band-shift and the @8 multi-level instability share one mechanism space); P1 pre-warm did not make the @16 first pass deterministic (2/3 boots). Evidence: snapshots perf-2026-12-19.md + perf-2026-12-20-session3.md; MLflow exp 4 (8 runs).

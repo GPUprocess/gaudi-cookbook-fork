@@ -1,0 +1,6 @@
+decode_bs1 35.1
+decode_bs1_rep 35.4
+decode_8streams 247.4
+decode_16streams 383.8
+ttft_4k 1.42
+ttft_32k 5.74

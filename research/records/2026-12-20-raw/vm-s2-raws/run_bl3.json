@@ -1,0 +1,24 @@
+{
+  "run": {
+    "info": {
+      "run_uuid": "4a6d3d63287f4c41b58e9acde8b6a604",
+      "experiment_id": "4",
+      "run_name": "carefree-sheep-633",
+      "user_id": "",
+      "status": "RUNNING",
+      "start_time": 1797722734000,
+      "artifact_uri": "mlflow-artifacts:/4/4a6d3d63287f4c41b58e9acde8b6a604/artifacts",
+      "lifecycle_stage": "active",
+      "run_id": "4a6d3d63287f4c41b58e9acde8b6a604"
+    },
+    "data": {
+      "tags": [
+        {
+          "key": "mlflow.runName",
+          "value": "carefree-sheep-633"
+        }
+      ]
+    },
+    "inputs": {}
+  }
+}

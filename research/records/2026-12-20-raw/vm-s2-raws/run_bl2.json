@@ -1,0 +1,24 @@
+{
+  "run": {
+    "info": {
+      "run_uuid": "8bb71356f90e48c998432caca11adba1",
+      "experiment_id": "4",
+      "run_name": "glamorous-shrew-989",
+      "user_id": "",
+      "status": "RUNNING",
+      "start_time": 1797719222000,
+      "artifact_uri": "mlflow-artifacts:/4/8bb71356f90e48c998432caca11adba1/artifacts",
+      "lifecycle_stage": "active",
+      "run_id": "8bb71356f90e48c998432caca11adba1"
+    },
+    "data": {
+      "tags": [
+        {
+          "key": "mlflow.runName",
+          "value": "glamorous-shrew-989"
+        }
+      ]
+    },
+    "inputs": {}
+  }
+}

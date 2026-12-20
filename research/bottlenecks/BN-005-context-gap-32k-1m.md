@@ -30,3 +30,7 @@ KV compression can hurt accuracy (must stay within 0.5 pp); offload adds prefill
 ## Measurement plan (to confirm)
 
 Profile KV usage at increasing context (32K → 64K → 128K → …) to locate the memory wall on the 96 GB card. Test a KV-compression scheme's accuracy (the 0.5-pp gate) + its memory saving. Time the 1M prefill under candidate prefill optimizations.
+
+## Session-2 delta (verdict C4/C5, 2026-12-20) - 512K/4096 config measured-dead on this box state
+
+THIRD independent non-boot of the 512K/4096 config: (1) the Dec-5 boot, (2) RA-047's recorded synStatus-26 COMPILE fail, (3) S2's PT_DEVMEM 2560.12 MB ALLOCATION fail in initialize_kv_cache - note the mode distinction between (2) and (3). Budget was NOT the binder (46.86 GiB usable/card post-weights). Unblock path identified: the captured-but-unwired ports/glm-5-3-flash/patches/chunked_gdn_compact.patch (BN-005 workstream). Evidence: f5ac3966 (FAILED run), serve_restored.log, EXPERIMENTS.md S2026-12-19-02.

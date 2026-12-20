@@ -39,3 +39,7 @@ Fewer HPUs → less parallelism → lower throughput and a higher per-card memor
 ## Measurement plan (to confirm)
 
 Run the baseline + benchmark on a **4-HPU config** (when dev allows), ≥3 boots, protocol-compliant, and compare to the 8-HPU baseline. Re-derive the single-stream + aggregate + prefill numbers.
+
+## Session-2 delta (verdict C4, 2026-12-20) - standing TP4 reference re-measured
+
+TP4 validation re-measured 2026-12-20 (MLflow 27460ab5): bs1 30.09 (vs Q14 33.26, -9.5%), @16 142.0 (vs Q14 113.5, +25.1%; Q14 predates the Q18 levers now in the TP4 stack); KV pool 299,593 tokens exact-match to the Q14 record (override 320). The "override 1280 OOMs on TP4" constraint STANDS (do-not-repeat #9). Evidence: 27460ab5; EXPERIMENTS.md S2026-12-19-02.

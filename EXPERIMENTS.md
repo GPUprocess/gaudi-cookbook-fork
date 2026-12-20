@@ -4176,7 +4176,7 @@ active (draft counter probe). Standing TP4 reference updated. Note: under
 HABANA_VISIBLE_DEVICES masking, hl-smi index space != kernel /dev/accelN numbering (the
 server env was verified 0,1,2,3 via /proc/<pid>/environ).
 
-**MLflow:** experiment BN-001-batch-scaling (id 4), 7 runs: f5ac3966 (adopted-boot1 FAILED),
+**MLflow:** experiment BN-001-batch-scaling (id 4), 8 runs (Reviewer C3): f5ac3966 (adopted-boot1 FAILED),
 adcf5f40 (prod32k-boot1), 3503ea99 (prod32k-boot2), 7781e45f (repl-2a5a0d6-boot1),
 8bb71356 (baseline-boot2), 4a6d3d63 (baseline-boot3), d0be88e3 (baseline-boot4),
 27460ab5 (tp4-validation-boot1). Snapshot: research/snapshots/perf-2026-12-19.md.

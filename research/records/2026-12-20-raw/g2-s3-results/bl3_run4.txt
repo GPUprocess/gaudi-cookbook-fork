@@ -1,0 +1,65 @@
+decode_bs1 {"streams": 1, "wall_s": 7.82, "aggregate_tok_s": 32.7, "per_stream_median": 32.73, "per_stream_min": 32.73, "per_stream_max": 32.73}
+decode_bs1_rep {"streams": 1, "wall_s": 7.91, "aggregate_tok_s": 32.3, "per_stream_median": 32.35, "per_stream_min": 32.35, "per_stream_max": 32.35}
+decode_8streams {"streams": 8, "wall_s": 12.09, "aggregate_tok_s": 169.4, "per_stream_median": 21.39, "per_stream_min": 21.19, "per_stream_max": 29.59}
+decode_16streams {"streams": 16, "wall_s": 10.66, "aggregate_tok_s": 384.3, "per_stream_median": 24.28, "per_stream_min": 24.03, "per_stream_max": 24.5}
+ttft_4k {"approx_prompt_tokens": 4000, "actual_prompt_tokens": 3219, "ttft_s": 1.37, "prefill_tok_s": 2345.4, "total_s": 1.43}
+ttft_32k {"approx_prompt_tokens": 32000, "actual_prompt_tokens": 25619, "ttft_s": 5.75, "prefill_tok_s": 4452.5, "total_s": 5.87}
+ttft_128k {"approx_prompt_tokens": 131072, "actual_prompt_tokens": null, "ttft_s": 0.2, "prefill_tok_s": null, "total_s": 0.2}
+RESULTS_JSON
+{
+ "started": "2026-12-20T00:07:06",
+ "decode_bs1": {
+  "streams": 1,
+  "wall_s": 7.82,
+  "aggregate_tok_s": 32.7,
+  "per_stream_median": 32.73,
+  "per_stream_min": 32.73,
+  "per_stream_max": 32.73
+ },
+ "decode_bs1_rep": {
+  "streams": 1,
+  "wall_s": 7.91,
+  "aggregate_tok_s": 32.3,
+  "per_stream_median": 32.35,
+  "per_stream_min": 32.35,
+  "per_stream_max": 32.35
+ },
+ "decode_8streams": {
+  "streams": 8,
+  "wall_s": 12.09,
+  "aggregate_tok_s": 169.4,
+  "per_stream_median": 21.39,
+  "per_stream_min": 21.19,
+  "per_stream_max": 29.59
+ },
+ "decode_16streams": {
+  "streams": 16,
+  "wall_s": 10.66,
+  "aggregate_tok_s": 384.3,
+  "per_stream_median": 24.28,
+  "per_stream_min": 24.03,
+  "per_stream_max": 24.5
+ },
+ "ttft_4k": {
+  "approx_prompt_tokens": 4000,
+  "actual_prompt_tokens": 3219,
+  "ttft_s": 1.37,
+  "prefill_tok_s": 2345.4,
+  "total_s": 1.43
+ },
+ "ttft_32k": {
+  "approx_prompt_tokens": 32000,
+  "actual_prompt_tokens": 25619,
+  "ttft_s": 5.75,
+  "prefill_tok_s": 4452.5,
+  "total_s": 5.87
+ },
+ "ttft_128k": {
+  "approx_prompt_tokens": 131072,
+  "actual_prompt_tokens": null,
+  "ttft_s": 0.2,
+  "prefill_tok_s": null,
+  "total_s": 0.2
+ },
+ "finished": "2026-12-20T00:08:25"
+}

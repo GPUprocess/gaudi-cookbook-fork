@@ -1,0 +1,1763 @@
+prewarm_bs1 {"streams": 1, "wall_s": 5.67, "aggregate_tok_s": 45.2, "per_stream_median": 45.18, "per_stream_min": 45.18, "per_stream_max": 45.18, "compl_tokens": [256], "prompt_tokens_set": ["24"], "mid_sweep": null, "pre_sweep": [{"temp_c": "35 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66500 MiB", "power_w": "63 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66588 MiB", "power_w": "91 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66584 MiB", "power_w": "86 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66566 MiB", "power_w": "98 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66587 MiB", "power_w": "83 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "31 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66500 MiB", "power_w": "78 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "29 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66711 MiB", "power_w": "94 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "33 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66584 MiB", "power_w": "82 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}], "post_sweep": [{"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66500 MiB", "power_w": "65 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66588 MiB", "power_w": "92 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66584 MiB", "power_w": "86 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66565 MiB", "power_w": "98 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66587 MiB", "power_w": "79 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "31 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66500 MiB", "power_w": "81 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "29 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66711 MiB", "power_w": "99 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "33 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66584 MiB", "power_w": "81 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}]}
+prewarm_8streams {"streams": 8, "wall_s": 19.58, "aggregate_tok_s": 104.6, "per_stream_median": 13.26, "per_stream_min": 13.08, "per_stream_max": 18.23, "compl_tokens": [256, 256, 256, 256, 256, 256, 256, 256], "prompt_tokens_set": ["24"], "mid_sweep": ["Sun Dec 20 09:10:04 UTC 2026, 36 C, 0 %, 67 %, 66509 MiB, 66 W, 1004467305 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:10:04 UTC 2026, 37 C, 18 %, 67 %, 66599 MiB, 107 W, 1183683849 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:10:04 UTC 2026, 36 C, 0 %, 67 %, 66599 MiB, 83 W, 1336864794 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:10:04 UTC 2026, 34 C, 0 %, 67 %, 66574 MiB, 94 W, 1784547593 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:10:04 UTC 2026, 34 C, 0 %, 67 %, 66595 MiB, 81 W, 1562148190 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:10:04 UTC 2026, 31 C, 0 %, 67 %, 66510 MiB, 76 W, 1183911522 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:10:04 UTC 2026, 29 C, 0 %, 67 %, 66719 MiB, 95 W, 2015926093 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:10:04 UTC 2026, 33 C, 0 %, 67 %, 66592 MiB, 81 W, 1673851652 nsec, 0 nsec, 1650 MHz"], "pre_sweep": [{"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66500 MiB", "power_w": "66 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66587 MiB", "power_w": "91 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66584 MiB", "power_w": "86 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66565 MiB", "power_w": "97 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66587 MiB", "power_w": "84 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "31 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66500 MiB", "power_w": "78 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "29 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66711 MiB", "power_w": "94 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "33 C", "aip_pct": "0 %", "hbm_bw_pct": "67 %", "hbm_used_mib": "66584 MiB", "power_w": "84 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}], "post_sweep": [{"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "68 %", "hbm_used_mib": "66902 MiB", "power_w": "62 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "68 %", "hbm_used_mib": "67044 MiB", "power_w": "93 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "68 %", "hbm_used_mib": "67041 MiB", "power_w": "83 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "35 C", "aip_pct": "0 %", "hbm_bw_pct": "68 %", "hbm_used_mib": "67022 MiB", "power_w": "94 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "68 %", "hbm_used_mib": "66998 MiB", "power_w": "82 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "32 C", "aip_pct": "0 %", "hbm_bw_pct": "68 %", "hbm_used_mib": "66955 MiB", "power_w": "81 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "30 C", "aip_pct": "0 %", "hbm_bw_pct": "68 %", "hbm_used_mib": "67167 MiB", "power_w": "99 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "33 C", "aip_pct": "0 %", "hbm_bw_pct": "68 %", "hbm_used_mib": "67040 MiB", "power_w": "82 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}]}
+prewarm_16streams {"streams": 16, "wall_s": 31.47, "aggregate_tok_s": 130.1, "per_stream_median": 10.1, "per_stream_min": 8.13, "per_stream_max": 14.78, "compl_tokens": [256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256], "prompt_tokens_set": ["24"], "mid_sweep": ["Sun Dec 20 09:10:28 UTC 2026, 36 C, 0 %, 68 %, 66967 MiB, 61 W, 1004467305 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:10:28 UTC 2026, 37 C, 17 %, 68 %, 67061 MiB, 109 W, 1183683849 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:10:28 UTC 2026, 37 C, 0 %, 68 %, 67049 MiB, 84 W, 1336864794 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:10:28 UTC 2026, 35 C, 0 %, 68 %, 67030 MiB, 101 W, 1784547593 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:10:28 UTC 2026, 34 C, 0 %, 68 %, 67054 MiB, 84 W, 1562148190 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:10:28 UTC 2026, 32 C, 0 %, 68 %, 66966 MiB, 77 W, 1183911522 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:10:28 UTC 2026, 29 C, 0 %, 68 %, 67175 MiB, 96 W, 2015926093 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:10:28 UTC 2026, 33 C, 0 %, 68 %, 67049 MiB, 83 W, 1673851652 nsec, 0 nsec, 1650 MHz"], "pre_sweep": [{"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "68 %", "hbm_used_mib": "66957 MiB", "power_w": "64 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "68 %", "hbm_used_mib": "67044 MiB", "power_w": "91 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "68 %", "hbm_used_mib": "67041 MiB", "power_w": "84 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "35 C", "aip_pct": "0 %", "hbm_bw_pct": "68 %", "hbm_used_mib": "67022 MiB", "power_w": "98 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "68 %", "hbm_used_mib": "67043 MiB", "power_w": "82 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "32 C", "aip_pct": "0 %", "hbm_bw_pct": "68 %", "hbm_used_mib": "66955 MiB", "power_w": "81 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "29 C", "aip_pct": "0 %", "hbm_bw_pct": "68 %", "hbm_used_mib": "67167 MiB", "power_w": "97 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "33 C", "aip_pct": "0 %", "hbm_bw_pct": "68 %", "hbm_used_mib": "67040 MiB", "power_w": "80 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}], "post_sweep": [{"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68040 MiB", "power_w": "63 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68126 MiB", "power_w": "91 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68123 MiB", "power_w": "83 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "35 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68101 MiB", "power_w": "98 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68127 MiB", "power_w": "81 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "32 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68039 MiB", "power_w": "79 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "29 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68248 MiB", "power_w": "96 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "33 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68122 MiB", "power_w": "83 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}]}
+decode_bs1_p1 {"streams": 1, "wall_s": 6.68, "aggregate_tok_s": 38.3, "per_stream_median": 38.34, "per_stream_min": 38.34, "per_stream_max": 38.34, "compl_tokens": [256], "prompt_tokens_set": ["24"], "mid_sweep": null, "pre_sweep": [{"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68037 MiB", "power_w": "63 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68123 MiB", "power_w": "91 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68120 MiB", "power_w": "84 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "35 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68101 MiB", "power_w": "96 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68124 MiB", "power_w": "83 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "32 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68036 MiB", "power_w": "79 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "29 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68246 MiB", "power_w": "96 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "33 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68120 MiB", "power_w": "83 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}], "post_sweep": [{"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68037 MiB", "power_w": "62 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68125 MiB", "power_w": "91 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68120 MiB", "power_w": "83 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "35 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68101 MiB", "power_w": "95 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68125 MiB", "power_w": "82 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "32 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68036 MiB", "power_w": "78 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "29 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68247 MiB", "power_w": "95 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "33 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68120 MiB", "power_w": "81 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}]}
+decode_bs1_p2 {"streams": 1, "wall_s": 6.64, "aggregate_tok_s": 38.6, "per_stream_median": 38.56, "per_stream_min": 38.56, "per_stream_max": 38.56, "compl_tokens": [256], "prompt_tokens_set": ["24"], "mid_sweep": null, "pre_sweep": [{"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68037 MiB", "power_w": "64 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68124 MiB", "power_w": "91 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68120 MiB", "power_w": "84 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "35 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68101 MiB", "power_w": "95 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68124 MiB", "power_w": "84 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "32 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68036 MiB", "power_w": "80 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "29 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68246 MiB", "power_w": "93 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "33 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68120 MiB", "power_w": "81 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}], "post_sweep": [{"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68038 MiB", "power_w": "64 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68124 MiB", "power_w": "92 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68120 MiB", "power_w": "83 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68101 MiB", "power_w": "97 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68124 MiB", "power_w": "82 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "32 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68036 MiB", "power_w": "79 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "30 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68246 MiB", "power_w": "95 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "33 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68120 MiB", "power_w": "79 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}]}
+decode_8streams_p1 {"streams": 8, "wall_s": 7.64, "aggregate_tok_s": 268.0, "per_stream_median": 33.76, "per_stream_min": 33.52, "per_stream_max": 34.02, "compl_tokens": [256, 256, 256, 256, 256, 256, 256, 256], "prompt_tokens_set": ["24"], "mid_sweep": ["Sun Dec 20 09:11:28 UTC 2026, 37 C, 18 %, 69 %, 68036 MiB, 122 W, 1004467305 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:28 UTC 2026, 38 C, 24 %, 69 %, 68123 MiB, 128 W, 1183683849 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:28 UTC 2026, 38 C, 0 %, 69 %, 68119 MiB, 123 W, 1336864794 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:28 UTC 2026, 35 C, 24 %, 69 %, 68100 MiB, 153 W, 1784547593 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:28 UTC 2026, 35 C, 22 %, 69 %, 68122 MiB, 140 W, 1562148190 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:28 UTC 2026, 32 C, 20 %, 69 %, 68047 MiB, 126 W, 1183911522 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:28 UTC 2026, 30 C, 24 %, 69 %, 68245 MiB, 154 W, 2015926093 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:28 UTC 2026, 34 C, 22 %, 69 %, 68130 MiB, 137 W, 1673851652 nsec, 0 nsec, 1650 MHz"], "pre_sweep": [{"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68038 MiB", "power_w": "61 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68124 MiB", "power_w": "91 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68120 MiB", "power_w": "84 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "35 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68101 MiB", "power_w": "97 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68124 MiB", "power_w": "81 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "32 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68036 MiB", "power_w": "79 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "30 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68246 MiB", "power_w": "95 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "33 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68120 MiB", "power_w": "82 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}], "post_sweep": [{"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68036 MiB", "power_w": "63 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68122 MiB", "power_w": "91 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68124 MiB", "power_w": "84 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "35 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68106 MiB", "power_w": "97 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "35 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68121 MiB", "power_w": "82 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "32 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68042 MiB", "power_w": "79 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "30 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68245 MiB", "power_w": "94 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "33 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68119 MiB", "power_w": "81 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}]}
+decode_8streams_p2 {"streams": 8, "wall_s": 12.73, "aggregate_tok_s": 160.8, "per_stream_median": 34.36, "per_stream_min": 20.11, "per_stream_max": 34.63, "compl_tokens": [256, 256, 256, 256, 256, 256, 256, 256], "prompt_tokens_set": ["24"], "mid_sweep": ["Sun Dec 20 09:11:40 UTC 2026, 37 C, 17 %, 69 %, 68042 MiB, 114 W, 1004467305 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:40 UTC 2026, 38 C, 24 %, 69 %, 68142 MiB, 147 W, 1183683849 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:40 UTC 2026, 38 C, 22 %, 69 %, 68126 MiB, 136 W, 1336864794 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:40 UTC 2026, 35 C, 25 %, 69 %, 68107 MiB, 153 W, 1784547593 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:40 UTC 2026, 35 C, 0 %, 69 %, 68128 MiB, 121 W, 1562148190 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:40 UTC 2026, 32 C, 22 %, 69 %, 68040 MiB, 138 W, 1183911522 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:40 UTC 2026, 31 C, 24 %, 69 %, 68252 MiB, 151 W, 2015926093 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:40 UTC 2026, 34 C, 20 %, 69 %, 68128 MiB, 133 W, 1673851652 nsec, 0 nsec, 1650 MHz"], "pre_sweep": [{"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68042 MiB", "power_w": "65 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68129 MiB", "power_w": "91 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68126 MiB", "power_w": "81 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "35 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68106 MiB", "power_w": "95 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68128 MiB", "power_w": "82 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "32 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68042 MiB", "power_w": "81 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "30 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68251 MiB", "power_w": "96 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "33 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68124 MiB", "power_w": "82 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}], "post_sweep": [{"temp_c": "36 C", "aip_pct": "12 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68071 MiB", "power_w": "76 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68159 MiB", "power_w": "93 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "38 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68154 MiB", "power_w": "82 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "35 C", "aip_pct": "19 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68137 MiB", "power_w": "115 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68156 MiB", "power_w": "83 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "32 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68070 MiB", "power_w": "80 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "30 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68281 MiB", "power_w": "95 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "16 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68155 MiB", "power_w": "95 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}]}
+decode_16streams_p1 {"streams": 16, "wall_s": 10.45, "aggregate_tok_s": 392.1, "per_stream_median": 24.72, "per_stream_min": 24.52, "per_stream_max": 24.95, "compl_tokens": [256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256], "prompt_tokens_set": ["24"], "mid_sweep": ["Sun Dec 20 09:11:57 UTC 2026, 37 C, 23 %, 69 %, 68097 MiB, 137 W, 1004467305 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:57 UTC 2026, 38 C, 25 %, 69 %, 68155 MiB, 157 W, 1183683849 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:57 UTC 2026, 38 C, 25 %, 69 %, 68154 MiB, 150 W, 1336864794 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:57 UTC 2026, 36 C, 27 %, 69 %, 68173 MiB, 167 W, 1784547593 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:57 UTC 2026, 35 C, 23 %, 69 %, 68188 MiB, 151 W, 1562148190 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:57 UTC 2026, 32 C, 24 %, 69 %, 68069 MiB, 148 W, 1183911522 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:57 UTC 2026, 30 C, 28 %, 69 %, 68282 MiB, 169 W, 2015926093 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:11:57 UTC 2026, 34 C, 25 %, 69 %, 68193 MiB, 152 W, 1673851652 nsec, 0 nsec, 1650 MHz"], "pre_sweep": [{"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68069 MiB", "power_w": "64 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68158 MiB", "power_w": "91 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68154 MiB", "power_w": "85 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "35 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68135 MiB", "power_w": "96 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68156 MiB", "power_w": "79 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "32 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68069 MiB", "power_w": "81 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "30 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68280 MiB", "power_w": "95 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "33 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68152 MiB", "power_w": "80 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}], "post_sweep": [{"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68070 MiB", "power_w": "64 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "38 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68175 MiB", "power_w": "91 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "38 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68170 MiB", "power_w": "87 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68173 MiB", "power_w": "95 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "35 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68157 MiB", "power_w": "81 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "32 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68070 MiB", "power_w": "78 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "30 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68283 MiB", "power_w": "97 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68155 MiB", "power_w": "80 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}]}
+decode_16streams_p2 {"streams": 16, "wall_s": 16.5, "aggregate_tok_s": 248.2, "per_stream_median": 15.63, "per_stream_min": 15.52, "per_stream_max": 24.8, "compl_tokens": [256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256], "prompt_tokens_set": ["24"], "mid_sweep": ["Sun Dec 20 09:12:12 UTC 2026, 37 C, 22 %, 69 %, 68083 MiB, 133 W, 1004467305 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:12:12 UTC 2026, 38 C, 26 %, 69 %, 68202 MiB, 159 W, 1183683849 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:12:12 UTC 2026, 38 C, 25 %, 69 %, 68170 MiB, 157 W, 1336864794 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:12:12 UTC 2026, 36 C, 27 %, 69 %, 68149 MiB, 169 W, 1784547593 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:12:12 UTC 2026, 35 C, 25 %, 69 %, 68172 MiB, 147 W, 1562148190 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:12:12 UTC 2026, 33 C, 24 %, 69 %, 68123 MiB, 158 W, 1183911522 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:12:12 UTC 2026, 31 C, 26 %, 69 %, 68303 MiB, 161 W, 2015926093 nsec, 0 nsec, 1650 MHz", "Sun Dec 20 09:12:12 UTC 2026, 34 C, 25 %, 69 %, 68198 MiB, 149 W, 1673851652 nsec, 0 nsec, 1650 MHz"], "pre_sweep": [{"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68087 MiB", "power_w": "64 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "38 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68173 MiB", "power_w": "92 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "38 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68170 MiB", "power_w": "87 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "35 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68150 MiB", "power_w": "98 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "35 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68175 MiB", "power_w": "81 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "32 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68085 MiB", "power_w": "82 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "30 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68298 MiB", "power_w": "98 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68170 MiB", "power_w": "83 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}], "post_sweep": [{"temp_c": "37 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68530 MiB", "power_w": "65 W", "viol_power_nsec": "1004467305 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "38 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68618 MiB", "power_w": "90 W", "viol_power_nsec": "1183683849 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "38 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68622 MiB", "power_w": "88 W", "viol_power_nsec": "1336864794 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "36 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68597 MiB", "power_w": "99 W", "viol_power_nsec": "1784547593 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "35 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68617 MiB", "power_w": "81 W", "viol_power_nsec": "1562148190 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "32 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68529 MiB", "power_w": "80 W", "viol_power_nsec": "1183911522 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "30 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68742 MiB", "power_w": "97 W", "viol_power_nsec": "2015926093 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}, {"temp_c": "34 C", "aip_pct": "0 %", "hbm_bw_pct": "69 %", "hbm_used_mib": "68617 MiB", "power_w": "84 W", "viol_power_nsec": "1673851652 nsec", "viol_thermal_nsec": "0 nsec", "clock_mhz": "1650 MHz"}]}
+ttft_4k {"approx_prompt_tokens": 4000, "actual_prompt_tokens": 3219, "ttft_s": 15.95, "prefill_tok_s": 201.8, "total_s": 22.91}
+ttft_32k {"approx_prompt_tokens": 32000, "actual_prompt_tokens": 25619, "ttft_s": 42.32, "prefill_tok_s": 605.4, "total_s": 46.41}
+RESULTS_JSON
+{
+ "started": "2026-12-20T09:09:42",
+ "harness": "bench_s3.py",
+ "mode": "prewarm",
+ "prewarm_bs1": {
+  "streams": 1,
+  "wall_s": 5.67,
+  "aggregate_tok_s": 45.2,
+  "per_stream_median": 45.18,
+  "per_stream_min": 45.18,
+  "per_stream_max": 45.18,
+  "compl_tokens": [
+   256
+  ],
+  "prompt_tokens_set": [
+   "24"
+  ],
+  "mid_sweep": null,
+  "pre_sweep": [
+   {
+    "temp_c": "35 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66500 MiB",
+    "power_w": "63 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66588 MiB",
+    "power_w": "91 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66584 MiB",
+    "power_w": "86 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66566 MiB",
+    "power_w": "98 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66587 MiB",
+    "power_w": "83 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "31 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66500 MiB",
+    "power_w": "78 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "29 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66711 MiB",
+    "power_w": "94 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "33 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66584 MiB",
+    "power_w": "82 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ],
+  "post_sweep": [
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66500 MiB",
+    "power_w": "65 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66588 MiB",
+    "power_w": "92 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66584 MiB",
+    "power_w": "86 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66565 MiB",
+    "power_w": "98 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66587 MiB",
+    "power_w": "79 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "31 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66500 MiB",
+    "power_w": "81 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "29 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66711 MiB",
+    "power_w": "99 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "33 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66584 MiB",
+    "power_w": "81 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ]
+ },
+ "prewarm_8streams": {
+  "streams": 8,
+  "wall_s": 19.58,
+  "aggregate_tok_s": 104.6,
+  "per_stream_median": 13.26,
+  "per_stream_min": 13.08,
+  "per_stream_max": 18.23,
+  "compl_tokens": [
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256
+  ],
+  "prompt_tokens_set": [
+   "24"
+  ],
+  "mid_sweep": [
+   "Sun Dec 20 09:10:04 UTC 2026, 36 C, 0 %, 67 %, 66509 MiB, 66 W, 1004467305 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:10:04 UTC 2026, 37 C, 18 %, 67 %, 66599 MiB, 107 W, 1183683849 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:10:04 UTC 2026, 36 C, 0 %, 67 %, 66599 MiB, 83 W, 1336864794 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:10:04 UTC 2026, 34 C, 0 %, 67 %, 66574 MiB, 94 W, 1784547593 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:10:04 UTC 2026, 34 C, 0 %, 67 %, 66595 MiB, 81 W, 1562148190 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:10:04 UTC 2026, 31 C, 0 %, 67 %, 66510 MiB, 76 W, 1183911522 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:10:04 UTC 2026, 29 C, 0 %, 67 %, 66719 MiB, 95 W, 2015926093 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:10:04 UTC 2026, 33 C, 0 %, 67 %, 66592 MiB, 81 W, 1673851652 nsec, 0 nsec, 1650 MHz"
+  ],
+  "pre_sweep": [
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66500 MiB",
+    "power_w": "66 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66587 MiB",
+    "power_w": "91 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66584 MiB",
+    "power_w": "86 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66565 MiB",
+    "power_w": "97 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66587 MiB",
+    "power_w": "84 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "31 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66500 MiB",
+    "power_w": "78 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "29 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66711 MiB",
+    "power_w": "94 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "33 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "67 %",
+    "hbm_used_mib": "66584 MiB",
+    "power_w": "84 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ],
+  "post_sweep": [
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "68 %",
+    "hbm_used_mib": "66902 MiB",
+    "power_w": "62 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "68 %",
+    "hbm_used_mib": "67044 MiB",
+    "power_w": "93 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "68 %",
+    "hbm_used_mib": "67041 MiB",
+    "power_w": "83 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "35 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "68 %",
+    "hbm_used_mib": "67022 MiB",
+    "power_w": "94 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "68 %",
+    "hbm_used_mib": "66998 MiB",
+    "power_w": "82 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "32 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "68 %",
+    "hbm_used_mib": "66955 MiB",
+    "power_w": "81 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "30 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "68 %",
+    "hbm_used_mib": "67167 MiB",
+    "power_w": "99 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "33 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "68 %",
+    "hbm_used_mib": "67040 MiB",
+    "power_w": "82 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ]
+ },
+ "prewarm_16streams": {
+  "streams": 16,
+  "wall_s": 31.47,
+  "aggregate_tok_s": 130.1,
+  "per_stream_median": 10.1,
+  "per_stream_min": 8.13,
+  "per_stream_max": 14.78,
+  "compl_tokens": [
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256
+  ],
+  "prompt_tokens_set": [
+   "24"
+  ],
+  "mid_sweep": [
+   "Sun Dec 20 09:10:28 UTC 2026, 36 C, 0 %, 68 %, 66967 MiB, 61 W, 1004467305 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:10:28 UTC 2026, 37 C, 17 %, 68 %, 67061 MiB, 109 W, 1183683849 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:10:28 UTC 2026, 37 C, 0 %, 68 %, 67049 MiB, 84 W, 1336864794 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:10:28 UTC 2026, 35 C, 0 %, 68 %, 67030 MiB, 101 W, 1784547593 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:10:28 UTC 2026, 34 C, 0 %, 68 %, 67054 MiB, 84 W, 1562148190 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:10:28 UTC 2026, 32 C, 0 %, 68 %, 66966 MiB, 77 W, 1183911522 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:10:28 UTC 2026, 29 C, 0 %, 68 %, 67175 MiB, 96 W, 2015926093 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:10:28 UTC 2026, 33 C, 0 %, 68 %, 67049 MiB, 83 W, 1673851652 nsec, 0 nsec, 1650 MHz"
+  ],
+  "pre_sweep": [
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "68 %",
+    "hbm_used_mib": "66957 MiB",
+    "power_w": "64 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "68 %",
+    "hbm_used_mib": "67044 MiB",
+    "power_w": "91 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "68 %",
+    "hbm_used_mib": "67041 MiB",
+    "power_w": "84 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "35 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "68 %",
+    "hbm_used_mib": "67022 MiB",
+    "power_w": "98 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "68 %",
+    "hbm_used_mib": "67043 MiB",
+    "power_w": "82 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "32 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "68 %",
+    "hbm_used_mib": "66955 MiB",
+    "power_w": "81 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "29 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "68 %",
+    "hbm_used_mib": "67167 MiB",
+    "power_w": "97 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "33 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "68 %",
+    "hbm_used_mib": "67040 MiB",
+    "power_w": "80 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ],
+  "post_sweep": [
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68040 MiB",
+    "power_w": "63 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68126 MiB",
+    "power_w": "91 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68123 MiB",
+    "power_w": "83 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "35 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68101 MiB",
+    "power_w": "98 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68127 MiB",
+    "power_w": "81 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "32 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68039 MiB",
+    "power_w": "79 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "29 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68248 MiB",
+    "power_w": "96 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "33 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68122 MiB",
+    "power_w": "83 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ]
+ },
+ "decode_bs1_p1": {
+  "streams": 1,
+  "wall_s": 6.68,
+  "aggregate_tok_s": 38.3,
+  "per_stream_median": 38.34,
+  "per_stream_min": 38.34,
+  "per_stream_max": 38.34,
+  "compl_tokens": [
+   256
+  ],
+  "prompt_tokens_set": [
+   "24"
+  ],
+  "mid_sweep": null,
+  "pre_sweep": [
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68037 MiB",
+    "power_w": "63 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68123 MiB",
+    "power_w": "91 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68120 MiB",
+    "power_w": "84 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "35 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68101 MiB",
+    "power_w": "96 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68124 MiB",
+    "power_w": "83 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "32 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68036 MiB",
+    "power_w": "79 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "29 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68246 MiB",
+    "power_w": "96 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "33 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68120 MiB",
+    "power_w": "83 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ],
+  "post_sweep": [
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68037 MiB",
+    "power_w": "62 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68125 MiB",
+    "power_w": "91 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68120 MiB",
+    "power_w": "83 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "35 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68101 MiB",
+    "power_w": "95 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68125 MiB",
+    "power_w": "82 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "32 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68036 MiB",
+    "power_w": "78 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "29 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68247 MiB",
+    "power_w": "95 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "33 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68120 MiB",
+    "power_w": "81 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ]
+ },
+ "decode_bs1_p2": {
+  "streams": 1,
+  "wall_s": 6.64,
+  "aggregate_tok_s": 38.6,
+  "per_stream_median": 38.56,
+  "per_stream_min": 38.56,
+  "per_stream_max": 38.56,
+  "compl_tokens": [
+   256
+  ],
+  "prompt_tokens_set": [
+   "24"
+  ],
+  "mid_sweep": null,
+  "pre_sweep": [
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68037 MiB",
+    "power_w": "64 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68124 MiB",
+    "power_w": "91 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68120 MiB",
+    "power_w": "84 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "35 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68101 MiB",
+    "power_w": "95 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68124 MiB",
+    "power_w": "84 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "32 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68036 MiB",
+    "power_w": "80 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "29 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68246 MiB",
+    "power_w": "93 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "33 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68120 MiB",
+    "power_w": "81 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ],
+  "post_sweep": [
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68038 MiB",
+    "power_w": "64 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68124 MiB",
+    "power_w": "92 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68120 MiB",
+    "power_w": "83 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68101 MiB",
+    "power_w": "97 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68124 MiB",
+    "power_w": "82 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "32 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68036 MiB",
+    "power_w": "79 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "30 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68246 MiB",
+    "power_w": "95 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "33 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68120 MiB",
+    "power_w": "79 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ]
+ },
+ "decode_8streams_p1": {
+  "streams": 8,
+  "wall_s": 7.64,
+  "aggregate_tok_s": 268.0,
+  "per_stream_median": 33.76,
+  "per_stream_min": 33.52,
+  "per_stream_max": 34.02,
+  "compl_tokens": [
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256
+  ],
+  "prompt_tokens_set": [
+   "24"
+  ],
+  "mid_sweep": [
+   "Sun Dec 20 09:11:28 UTC 2026, 37 C, 18 %, 69 %, 68036 MiB, 122 W, 1004467305 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:28 UTC 2026, 38 C, 24 %, 69 %, 68123 MiB, 128 W, 1183683849 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:28 UTC 2026, 38 C, 0 %, 69 %, 68119 MiB, 123 W, 1336864794 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:28 UTC 2026, 35 C, 24 %, 69 %, 68100 MiB, 153 W, 1784547593 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:28 UTC 2026, 35 C, 22 %, 69 %, 68122 MiB, 140 W, 1562148190 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:28 UTC 2026, 32 C, 20 %, 69 %, 68047 MiB, 126 W, 1183911522 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:28 UTC 2026, 30 C, 24 %, 69 %, 68245 MiB, 154 W, 2015926093 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:28 UTC 2026, 34 C, 22 %, 69 %, 68130 MiB, 137 W, 1673851652 nsec, 0 nsec, 1650 MHz"
+  ],
+  "pre_sweep": [
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68038 MiB",
+    "power_w": "61 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68124 MiB",
+    "power_w": "91 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68120 MiB",
+    "power_w": "84 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "35 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68101 MiB",
+    "power_w": "97 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68124 MiB",
+    "power_w": "81 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "32 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68036 MiB",
+    "power_w": "79 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "30 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68246 MiB",
+    "power_w": "95 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "33 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68120 MiB",
+    "power_w": "82 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ],
+  "post_sweep": [
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68036 MiB",
+    "power_w": "63 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68122 MiB",
+    "power_w": "91 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68124 MiB",
+    "power_w": "84 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "35 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68106 MiB",
+    "power_w": "97 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "35 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68121 MiB",
+    "power_w": "82 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "32 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68042 MiB",
+    "power_w": "79 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "30 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68245 MiB",
+    "power_w": "94 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "33 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68119 MiB",
+    "power_w": "81 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ]
+ },
+ "decode_8streams_p2": {
+  "streams": 8,
+  "wall_s": 12.73,
+  "aggregate_tok_s": 160.8,
+  "per_stream_median": 34.36,
+  "per_stream_min": 20.11,
+  "per_stream_max": 34.63,
+  "compl_tokens": [
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256
+  ],
+  "prompt_tokens_set": [
+   "24"
+  ],
+  "mid_sweep": [
+   "Sun Dec 20 09:11:40 UTC 2026, 37 C, 17 %, 69 %, 68042 MiB, 114 W, 1004467305 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:40 UTC 2026, 38 C, 24 %, 69 %, 68142 MiB, 147 W, 1183683849 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:40 UTC 2026, 38 C, 22 %, 69 %, 68126 MiB, 136 W, 1336864794 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:40 UTC 2026, 35 C, 25 %, 69 %, 68107 MiB, 153 W, 1784547593 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:40 UTC 2026, 35 C, 0 %, 69 %, 68128 MiB, 121 W, 1562148190 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:40 UTC 2026, 32 C, 22 %, 69 %, 68040 MiB, 138 W, 1183911522 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:40 UTC 2026, 31 C, 24 %, 69 %, 68252 MiB, 151 W, 2015926093 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:40 UTC 2026, 34 C, 20 %, 69 %, 68128 MiB, 133 W, 1673851652 nsec, 0 nsec, 1650 MHz"
+  ],
+  "pre_sweep": [
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68042 MiB",
+    "power_w": "65 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68129 MiB",
+    "power_w": "91 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68126 MiB",
+    "power_w": "81 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "35 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68106 MiB",
+    "power_w": "95 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68128 MiB",
+    "power_w": "82 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "32 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68042 MiB",
+    "power_w": "81 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "30 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68251 MiB",
+    "power_w": "96 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "33 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68124 MiB",
+    "power_w": "82 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ],
+  "post_sweep": [
+   {
+    "temp_c": "36 C",
+    "aip_pct": "12 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68071 MiB",
+    "power_w": "76 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68159 MiB",
+    "power_w": "93 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "38 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68154 MiB",
+    "power_w": "82 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "35 C",
+    "aip_pct": "19 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68137 MiB",
+    "power_w": "115 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68156 MiB",
+    "power_w": "83 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "32 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68070 MiB",
+    "power_w": "80 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "30 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68281 MiB",
+    "power_w": "95 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "16 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68155 MiB",
+    "power_w": "95 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ]
+ },
+ "decode_16streams_p1": {
+  "streams": 16,
+  "wall_s": 10.45,
+  "aggregate_tok_s": 392.1,
+  "per_stream_median": 24.72,
+  "per_stream_min": 24.52,
+  "per_stream_max": 24.95,
+  "compl_tokens": [
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256
+  ],
+  "prompt_tokens_set": [
+   "24"
+  ],
+  "mid_sweep": [
+   "Sun Dec 20 09:11:57 UTC 2026, 37 C, 23 %, 69 %, 68097 MiB, 137 W, 1004467305 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:57 UTC 2026, 38 C, 25 %, 69 %, 68155 MiB, 157 W, 1183683849 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:57 UTC 2026, 38 C, 25 %, 69 %, 68154 MiB, 150 W, 1336864794 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:57 UTC 2026, 36 C, 27 %, 69 %, 68173 MiB, 167 W, 1784547593 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:57 UTC 2026, 35 C, 23 %, 69 %, 68188 MiB, 151 W, 1562148190 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:57 UTC 2026, 32 C, 24 %, 69 %, 68069 MiB, 148 W, 1183911522 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:57 UTC 2026, 30 C, 28 %, 69 %, 68282 MiB, 169 W, 2015926093 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:11:57 UTC 2026, 34 C, 25 %, 69 %, 68193 MiB, 152 W, 1673851652 nsec, 0 nsec, 1650 MHz"
+  ],
+  "pre_sweep": [
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68069 MiB",
+    "power_w": "64 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68158 MiB",
+    "power_w": "91 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68154 MiB",
+    "power_w": "85 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "35 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68135 MiB",
+    "power_w": "96 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68156 MiB",
+    "power_w": "79 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "32 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68069 MiB",
+    "power_w": "81 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "30 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68280 MiB",
+    "power_w": "95 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "33 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68152 MiB",
+    "power_w": "80 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ],
+  "post_sweep": [
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68070 MiB",
+    "power_w": "64 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "38 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68175 MiB",
+    "power_w": "91 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "38 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68170 MiB",
+    "power_w": "87 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68173 MiB",
+    "power_w": "95 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "35 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68157 MiB",
+    "power_w": "81 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "32 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68070 MiB",
+    "power_w": "78 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "30 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68283 MiB",
+    "power_w": "97 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68155 MiB",
+    "power_w": "80 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ]
+ },
+ "decode_16streams_p2": {
+  "streams": 16,
+  "wall_s": 16.5,
+  "aggregate_tok_s": 248.2,
+  "per_stream_median": 15.63,
+  "per_stream_min": 15.52,
+  "per_stream_max": 24.8,
+  "compl_tokens": [
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256,
+   256
+  ],
+  "prompt_tokens_set": [
+   "24"
+  ],
+  "mid_sweep": [
+   "Sun Dec 20 09:12:12 UTC 2026, 37 C, 22 %, 69 %, 68083 MiB, 133 W, 1004467305 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:12:12 UTC 2026, 38 C, 26 %, 69 %, 68202 MiB, 159 W, 1183683849 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:12:12 UTC 2026, 38 C, 25 %, 69 %, 68170 MiB, 157 W, 1336864794 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:12:12 UTC 2026, 36 C, 27 %, 69 %, 68149 MiB, 169 W, 1784547593 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:12:12 UTC 2026, 35 C, 25 %, 69 %, 68172 MiB, 147 W, 1562148190 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:12:12 UTC 2026, 33 C, 24 %, 69 %, 68123 MiB, 158 W, 1183911522 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:12:12 UTC 2026, 31 C, 26 %, 69 %, 68303 MiB, 161 W, 2015926093 nsec, 0 nsec, 1650 MHz",
+   "Sun Dec 20 09:12:12 UTC 2026, 34 C, 25 %, 69 %, 68198 MiB, 149 W, 1673851652 nsec, 0 nsec, 1650 MHz"
+  ],
+  "pre_sweep": [
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68087 MiB",
+    "power_w": "64 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "38 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68173 MiB",
+    "power_w": "92 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "38 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68170 MiB",
+    "power_w": "87 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "35 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68150 MiB",
+    "power_w": "98 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "35 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68175 MiB",
+    "power_w": "81 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "32 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68085 MiB",
+    "power_w": "82 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "30 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68298 MiB",
+    "power_w": "98 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68170 MiB",
+    "power_w": "83 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ],
+  "post_sweep": [
+   {
+    "temp_c": "37 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68530 MiB",
+    "power_w": "65 W",
+    "viol_power_nsec": "1004467305 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "38 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68618 MiB",
+    "power_w": "90 W",
+    "viol_power_nsec": "1183683849 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "38 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68622 MiB",
+    "power_w": "88 W",
+    "viol_power_nsec": "1336864794 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "36 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68597 MiB",
+    "power_w": "99 W",
+    "viol_power_nsec": "1784547593 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "35 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68617 MiB",
+    "power_w": "81 W",
+    "viol_power_nsec": "1562148190 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "32 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68529 MiB",
+    "power_w": "80 W",
+    "viol_power_nsec": "1183911522 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "30 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68742 MiB",
+    "power_w": "97 W",
+    "viol_power_nsec": "2015926093 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   },
+   {
+    "temp_c": "34 C",
+    "aip_pct": "0 %",
+    "hbm_bw_pct": "69 %",
+    "hbm_used_mib": "68617 MiB",
+    "power_w": "84 W",
+    "viol_power_nsec": "1673851652 nsec",
+    "viol_thermal_nsec": "0 nsec",
+    "clock_mhz": "1650 MHz"
+   }
+  ]
+ },
+ "ttft_4k": {
+  "approx_prompt_tokens": 4000,
+  "actual_prompt_tokens": 3219,
+  "ttft_s": 15.95,
+  "prefill_tok_s": 201.8,
+  "total_s": 22.91
+ },
+ "ttft_32k": {
+  "approx_prompt_tokens": 32000,
+  "actual_prompt_tokens": 25619,
+  "ttft_s": 42.32,
+  "prefill_tok_s": 605.4,
+  "total_s": 46.41
+ },
+ "finished": "2026-12-20T09:13:49"
+}

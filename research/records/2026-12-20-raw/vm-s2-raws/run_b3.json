@@ -1,0 +1,24 @@
+{
+  "run": {
+    "info": {
+      "run_uuid": "3503ea9918fb463380301f1a6b653409",
+      "experiment_id": "4",
+      "run_name": "charming-bat-829",
+      "user_id": "",
+      "status": "RUNNING",
+      "start_time": 1797713849000,
+      "artifact_uri": "mlflow-artifacts:/4/3503ea9918fb463380301f1a6b653409/artifacts",
+      "lifecycle_stage": "active",
+      "run_id": "3503ea9918fb463380301f1a6b653409"
+    },
+    "data": {
+      "tags": [
+        {
+          "key": "mlflow.runName",
+          "value": "charming-bat-829"
+        }
+      ]
+    },
+    "inputs": {}
+  }
+}
