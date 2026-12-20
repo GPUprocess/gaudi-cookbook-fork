@@ -60,3 +60,41 @@ Read-only inspection of the deployed tree (editable venv install: `/opt/glm53/vl
 Grimoire citation (live MCP call, 2026-12-19): `mcp__GaudiGrimoire__search`, collection=source-code — (a) `vllm_gaudi/ops/hpu_fused_moe.py` lines 180–205, pinned/checkout commit `d76518a1`, Tier D vendor-reference: the decode-time expert gather header ("The dense pass above reads EVERY local expert's weights for every token … only `G = min(E_local, tokens * K)` experts stream from HBM instead of E_local … the dominant single-stream decode cost"); (b) `vllm_gaudi/ops/hpu_fp8.py` lines 389–418, `d76518a1`: the upstream gather gate inside `HPUFp8MoEMethod` (`use_gather = _HPU_MOE_GATHER and activation == "silu" and … else layer.moe_op(...)`). Record-keeping note: the A5.7 evidence row cites "commit `90f4499b`, ~lines 180–205" for the same chunk; today's call pins `d76518a1` with identical line anchors — the evidence text is unchanged; the commit-id discrepancy is noted, not silently rewritten.
 
 Status: **SUSPECTED (unchanged).** Fork-source questions (1)–(3) are now closed with deployed-tree file:line evidence; the open question remains the re-scoped one — the binding resource at bs=1 (HBM floor vs launch-bound), decided by the Session-2 batch-scaling measurement (bs 1→16, fixed adopted config, ≥3 boots, discard capture-contaminated first pass, medians + spread, one MLflow run per boot).
+
+
+## Measurement result - S2026-12-19-02 (2026-12-19/20)
+
+The batch-scaling measurement EXECUTED (the decider named above): prose-prompt decode ladder
+bs 1/2/4/8/16 on the ratified 32K production-reference config (see EXPERIMENTS.md
+S2026-12-19-02), 3 boots (MLflow runs adcf5f40, 3503ea99, d0be88e3), capture-contaminated
+pass-1 discarded per boot, pass-2 medians:
+
+| bs | 1 | 2 | 4 | 8 | 16 |
+|---|---|---|---|---|---|
+| aggregate tok/s | 28.73 | 45.22 | 79.85 | 130.62 | 228.95 |
+| per-stream tok/s | 28.73 | 27.45 | 27.64 | 24.13 | 21.01 |
+| tok-normalized step cost (ms) | 34.8 | 35.4 | 40.1 | 61.3 | 69.9 |
+
+**Result: per-step cost GROWS with batch (~2.0x from bs1 to bs16; per-stream -27%), NOT
+flat.** A pure batch-independent HBM floor is EXCLUDED as the sole binder: the step has a
+large batch-independent base (~33-35 ms tok-normalized; ~47% of the bs16 step) PLUS a
+per-sequence marginal term that dominates the growth. This is consistent with the
+launch/host-dispatch hypothesis class (B003/Q20) for the base, plus real per-row device
+work (attention/KV/normalization over 16 rows) for the marginal - attribution NOT yet
+settled (BN-002's territory). Note the Research sharpening is confirmed: the 15.5-19.6 ms
+HBM floor alone never explained the 25-39 ms measured steps; this measurement shows the
+remainder grows with batch rather than staying fixed.
+
+**Status recommendation: KEEP SUSPECTED** - the flat-vs-growing question is ANSWERED
+(growing), but the re-scoped question ("the binding resource at bs=1") now refines to:
+what composes the ~33 ms batch-independent base at bs=1 (launch/host dispatch vs a device
+serial term) - that requires the acceptance-normalized re-derivation + step-phase
+breakdown (D1-class profiling, Q09 path), not another batch ladder. The ~119 t/s
+"physics ceiling" (EXP-PHYS) remains UNVERIFIED and is further weakened: with a growing
+per-step cost and a ~47% batch-independent share, the dense-read-floor arithmetic is not
+the binding model at bs=1.
+
+Evidence links: MLflow experiment BN-001-batch-scaling (id 4; runs adcf5f40, 3503ea99,
+d0be88e3 for the ladder; 7781e45f for the 2a5a0d6 replication; 4a6d3d63 + d0be88e3 for the
+>=380 band anomaly); snapshot research/snapshots/perf-2026-12-19.md; EXPERIMENTS.md
+S2026-12-19-02.

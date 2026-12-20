@@ -114,7 +114,10 @@ write-up; **repo** = files under `ports/glm-5-3-flash/` in this repository.
   under MTP. Evidence: EXP-MTP-001, EXP-MTP-003.
 - **A025 Investigate batch-size and concurrency effects** — `VERIFIED` for tested shapes. bs=1,
   bs=8, 16-stream concurrent at k=0/1/2: MTP net-positive single-stream, net-negative by
-  16 streams (eager draft). Crossover documented. Evidence: EXP-MTP-003.
+  16 streams (eager draft). Crossover documented. Evidence: EXP-MTP-003. UPDATE 2026-12-19
+  (S2026-12-19-02): full 1/2/4/8/16 ladder on the adopted stack (3 boots) — per-step cost GROWS
+  with batch (per-stream 28.7→21.0 tok/s bs1→bs16; tok-normalized step 34.8→69.9 ms),
+  refuting a flat per-step cost; feeds BN-001's refined question.
 - **A026 Investigate adaptive speculation depth** — `NOT INVESTIGATED`. Depends on A013/A014.
 - **A027 Measure MTP memory overhead** — `VERIFIED`. Zero marginal weight memory (bind by
   reference); one extra MLA latent cache (~0.8 GiB/rank) + KDA candidate columns (~0.3 GiB/rank
@@ -232,8 +235,10 @@ write-up; **repo** = files under `ports/glm-5-3-flash/` in this repository.
 ## E. Throughput and concurrency
 
 - **E001 Batch-size-1 throughput** — `VERIFIED`. 30.1–30.3 non-MTP; 35.7–36.8 MTP k=1.
-- **E002 Batch sizes 2/4/8/16** — `PARTIAL`. 8 and 16 streams measured (production and MTP
-  windows); 2 and 4 not run.
+- **E002 Batch sizes 2/4/8/16** — `VERIFIED` (updated 2026-12-19, S2026-12-19-02: 2 and 4 now measured
+  on the adopted MTP k=1 stack; 3-boot prose-ladder medians: bs2 45.22, bs4 79.85, bs8 130.62,
+  bs16 228.95 aggregate; per-stream 27.45/27.64/24.13/21.01; MLflow experiment BN-001-batch-scaling
+  runs adcf5f40/3503ea99/d0be88e3). 8 and 16 were already measured (production and MTP windows).
 - **E003 Aggregate vs per-request** — `VERIFIED`. Documented separately in every table;
   aggregate ≠ per-request speed called out in docs.
 - **E004 Per-request latency under concurrency** — `VERIFIED` for 8/16 streams (per-stream
@@ -482,7 +487,7 @@ effort, risk, independence. Re-scan after EVERY experiment: did the bottleneck m
   measured against and locates the real MTP crossover. Evidence: A025, E013/E014, CURRENT_STATE.
   Risk: none. Dependencies: none. MEASURED (EXP-Q02/Q03): MTP @16 = 126.7 t/s aggregate (saturation ~128 from 8 streams;
   eager draft dominates). Non-MTP comparison boot pending.
-- **Q03 MTP batch ladder 1/2/4/8/16** — `WORKING` (eager-draft regime measured: 2s 55.7–56.3, 4s 92.8, 8s 128.0, 16s 126.7 aggregate; per-stream 33/31/23/17.3. Re-run after Q01.)
+- **Q03 MTP batch ladder 1/2/4/8/16** — `WORKING` (eager-draft regime measured: 2s 55.7–56.3, 4s 92.8, 8s 128.0, 16s 126.7 aggregate; per-stream 33/31/23/17.3. RE-MEASURED 2026-12-19, S2026-12-19-02, adopted Q18-lever k=1 stack on the ratified 32K reference, 3 boots, pass-1 discard, medians: 2s 45.22, 4s 79.85, 8s 130.62, 16s 228.95 aggregate; per-stream 27.45/27.64/24.13/21.01; tok-normalized step 34.8→69.9 ms — grows with batch, see BN-001. Re-run after Q01 still stands for the graphed-draft regime.)
   Hypothesis: acceptance and per-step cost scale differently with batch; the optimal MTP
   concurrency is unknown between 1 and 16. Bottleneck: MTP/AGG.
   Expected gain (ESTIMATE): identifies the concurrency band where MTP adds throughput.

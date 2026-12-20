@@ -4119,3 +4119,64 @@ the @16 ~270-300 tok/s, the bs1 ~40-48 tok/s. The 200/800 goal
 context: the @16 warm ~270-300 is already at/near the 200+ target at
 @16 concurrency; the goal's remaining gap is the bs1-8 latency
 classes and the drafter ceiling.
+
+
+## S2026-12-19-02 - BN-001 BATCH-SCALING + THE 512K NON-BOOT (THIRD MEASUREMENT) (2026-12-19/20)
+
+**The 512K non-boot (measured, boot 1 of the stage):** `max_model_len 524288 +
+num-gpu-blocks-override 4096` (the Dec-5 f8032d4 "adopted" flags) FAILED engine init:
+`PT_DEVMEM Allocation failed for size 2560.12 MB` on all 8 workers during
+initialize_kv_cache (hpu_model_runner.py:7319, htorch.hpu.synchronize), ~23 min into the
+boot, right after KV pool sizing (2,599,859 tokens = 4096 x 640-token HYBRID blocks - the
+EXP-Q10 block-size semantics: 4096 blocks is a 2.6M-token pool, ~5x the directive's 512K
+intent). This is the THIRD independent non-boot measurement of this config: (1) the Dec-5
+failed boot (the Stage-1 orphans are its leftovers), (2) RA-047's recorded
+"max_model_len 524288 + 4096 KV blocks - FAIL" (EXPERIMENTS.md line ~3250), (3) this boot.
+Mechanism: the contiguous GDN hybrid-state KV tensor scales with max_model_len (f8032d4
+named the 5.36 GB 1M-window equivalent; 5.36 GB x 0.5 = 2.68 GB ~ the observed 2560 MB).
+Budget was NOT the binder (46.86 GiB usable/card post-weights). Unblock path (NOT this
+session's work - BN-005 workstream): the captured-but-unwired
+ports/glm-5-3-flash/patches/chunked_gdn_compact.patch. MLflow run f5ac3966 (FAILED tag).
+
+**Config pivot (Master-ratified mid-stage):** the BN-001 measurement ran on the PROVEN
+production reference = the pre-Dec-4 serve_mtp.sh verbatim (git 565a507~1, md5
+a3cbbbec2a72b0b164634e8ccda71c2e): max-model-len 32768, 1280 blocks, max-num-seqs 32,
+GMU 0.82, MTP k=1, Q18 levers - byte-identical to origin reference commit 2a5a0d6
+(git-diff verified; 2a5a0d6 is an ANCESTOR of HEAD; KV dtype BF16 default).
+
+**Replication of the 2a5a0d6 warm band (owner directive):** bench_baseline.py run 2 on the
+first replication boot: @16 281.9 vs claim 276.6 (+1.9%, within boot spread); TTFT@4K 1.20 s
+vs claim 1.28-1.34; TTFT@32K 5.04 vs claim 5.35 - REPRODUCED. bs1 33.5-35.4 vs claim 51.4
+(claims themselves decayed 51.4->50.6->50.2 in the record; tool state differs). The
+within-boot capture ramp reproduced 4x independently: cold @16 = 128.7/129.1(historical)/
+128.2/128.5. Earlier "low" ladder numbers = tool/prompt difference (counting vs prose) +
+capture-cold ramp-early state, NOT a regression.
+
+**BN-001 batch ladder (the measurement):** prose-prompt ladder bs 1/2/4/8/16, 3 boots
+(prod32k-boot1, prod32k-boot2, baseline-boot4), pass-1 discarded per boot, pass-2 medians:
+aggregate 28.73/45.22/79.85/130.62/228.95; per-stream 28.73/27.45/27.64/24.13/21.01;
+tok-normalized step cost 34.8/35.4/40.1/61.3/69.9 ms. PER-STEP COST GROWS ~2.0x FROM bs1 TO
+bs16 (not flat): ~47% of the bs16 step is batch-independent base, the marginal per-sequence
+term dominates the growth. The HBM floor as SOLE binder is excluded (a pure floor would be
+flat); the refined BN-001 question (batch-independent base composition) is recorded.
+
+**NEW: the >=380 @16 band (anomaly, cross-boot confirmed, mechanism OPEN):** baseline-boot3
+runs 3-4: @16 382.4/384.3 (+31% over the 286-291 plateau); baseline-boot4 run 2: 383.8 -
+3 runs in 2 boots. bs1 unaffected (32-35 all boots); the prose tool did NOT inherit the
+fast band (212.8) - it interacts with the counting-tool acceptance profile. No persistent
+Synapse cache found for the serving user. Live instruments mid-decode (boot 3 run 4):
+HBM util 69%, AIP 23-26%, 142-160 W, 32-40 C, 1650 MHz, zero thermal violations, no
+uncorrectable events. Follow-up queued.
+
+**TP4 validation (the sanctioned 4th measurement boot):** Q14-faithful config (TP4+EP,
+320 blocks -> KV pool 299,593 tokens = EXACT match to the Q14 record, GMU 0.95, capture 128,
+lin buckets, MTP k=1, Q18 levers), pass-2: bs1 30.09, @16 142.0 aggregate (per-stream 14.45).
+vs Q14 claims: bs1 -9.5%, @16 +25.1% (Q14 predates the Q18 levers). Smoke 391 PASS; MTP
+active (draft counter probe). Standing TP4 reference updated. Note: under
+HABANA_VISIBLE_DEVICES masking, hl-smi index space != kernel /dev/accelN numbering (the
+server env was verified 0,1,2,3 via /proc/<pid>/environ).
+
+**MLflow:** experiment BN-001-batch-scaling (id 4), 7 runs: f5ac3966 (adopted-boot1 FAILED),
+adcf5f40 (prod32k-boot1), 3503ea99 (prod32k-boot2), 7781e45f (repl-2a5a0d6-boot1),
+8bb71356 (baseline-boot2), 4a6d3d63 (baseline-boot3), d0be88e3 (baseline-boot4),
+27460ab5 (tp4-validation-boot1). Snapshot: research/snapshots/perf-2026-12-19.md.
