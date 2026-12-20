@@ -487,7 +487,7 @@ effort, risk, independence. Re-scan after EVERY experiment: did the bottleneck m
   measured against and locates the real MTP crossover. Evidence: A025, E013/E014, CURRENT_STATE.
   Risk: none. Dependencies: none. MEASURED (EXP-Q02/Q03): MTP @16 = 126.7 t/s aggregate (saturation ~128 from 8 streams;
   eager draft dominates). Non-MTP comparison boot pending.
-- **Q03 MTP batch ladder 1/2/4/8/16** — `WORKING` (eager-draft regime measured: 2s 55.7–56.3, 4s 92.8, 8s 128.0, 16s 126.7 aggregate; per-stream 33/31/23/17.3. RE-MEASURED 2026-12-19, S2026-12-19-02, adopted Q18-lever k=1 stack on the ratified 32K reference, 3 boots, pass-1 discard, medians: 2s 45.22, 4s 79.85, 8s 130.62, 16s 228.95 aggregate; per-stream 27.45/27.64/24.13/21.01; tok-normalized step 34.8→69.9 ms — grows with batch, see BN-001. Re-run after Q01 still stands for the graphed-draft regime.)
+- **Q03 MTP batch ladder 1/2/4/8/16** — `WORKING` (eager-draft regime measured: 2s 55.7–56.3, 4s 92.8, 8s 128.0, 16s 126.7 aggregate; per-stream 33/31/23/17.3. RE-MEASURED 2026-12-19, S2026-12-19-02, adopted Q18-lever k=1 stack on the ratified 32K reference, 3 boots, pass-1 discard, medians: 2s 45.22, 4s 79.85, 8s 130.62, 16s 228.95 aggregate; per-stream 27.45/27.64/24.13/21.01; tok-normalized step 34.8→69.9 ms — grows with batch, see BN-001. Re-run after Q01 still stands for the graphed-draft regime.) S3-UPDATE 2026-12-20 (S2026-12-20-03): the >=380 @16 band REPRODUCED (3/3 boots, kept-warm @16 median 381.1) but P1 pre-warm does NOT guarantee a fast FIRST pass (2/3 boots; H1 REFUTED, 384 NOT adopted as floor). @8 UNSTABLE in isolation (103.0/105.3/260.5) -> escalated to its own bottleneck note (Register). Evidence: research/snapshots/perf-2026-12-20-session3.md, MLflow runs 843fd251/b9bf6d93/b141c041/7854e1a2.
   Hypothesis: acceptance and per-step cost scale differently with batch; the optimal MTP
   concurrency is unknown between 1 and 16. Bottleneck: MTP/AGG.
   Expected gain (ESTIMATE): identifies the concurrency band where MTP adds throughput.
@@ -616,7 +616,7 @@ effort, risk, independence. Re-scan after EVERY experiment: did the bottleneck m
   baseline and unblocks Q01 adoption. Evidence: EXP-Q01b/Q15 matrix. Risk: may be intrinsic
   TP8-sharding chaos -> the gate policy moves to same-boot-family controls. Dependencies: none.
   Next action: deploy the Stage-1-era mtp.py (git 719f5bd) at TP8 and re-probe R003; then add
-  decode-bs pinning; then a kda.py checkout.
+  decode-bs pinning; then a kda.py checkout. S3-UPDATE 2026-12-20: discovery report filed (research/proposals/session3-refreshed-q15-r003-reprobe.md; P-A 7.6 / P-B 6.4 owner-gated; full protocol text pending relay). Two-sided finding: the 11-22 '5' datapoints carried PROHIBITED fp8_inc KV (unclean attribution); chain-core wiring (4421468) postdates every '10' run -> the current k=1 path has NEVER been R003-probed. NEXT SESSION: run protocol P-A (pre-flight no-boot first: quote the suite item, git-diff deployed mtp.py vs 719f5bd, check the RA-022 env-gate/numerical-isolation distinction).
 
 - **Q16 fp8-moe-gather decode expert gather** — `FAILED` (negative: with the ratio gate
   opened (0.5) the gather engaged and LOST 45% at bs=1 (20.4 vs 37.44 median) - the

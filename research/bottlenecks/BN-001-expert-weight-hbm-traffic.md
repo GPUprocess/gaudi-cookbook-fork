@@ -98,3 +98,22 @@ Evidence links: MLflow experiment BN-001-batch-scaling (id 4; runs adcf5f40, 350
 d0be88e3 for the ladder; 7781e45f for the 2a5a0d6 replication; 4a6d3d63 + d0be88e3 for the
 >=380 band anomaly); snapshot research/snapshots/perf-2026-12-19.md; EXPERIMENTS.md
 S2026-12-19-02.
+
+
+## Session-3 update (S2026-12-20-03, 2026-12-20) - steady-state floor question: NOT resolved, refined
+
+The P1 pre-warm experiment (proposal research/proposals/session2-keepit-deterministic-prewarm.md)
+ran 3 pre-warm boots + 1 @8-isolation boot on the unchanged 32K reference. VERDICT: H1 REFUTED per
+the pre-registered kill criterion - the @16 FIRST measured pass after the discarded all-lane
+pre-warm hit the ~384 band on only 2/3 boots (392.1 / 380.1 / 249.2); 384 is NOT adopted as a
+measured floor. The band itself REPRODUCED (3/3 boots reached >=380 in some kept-warm pass;
+kept-warm @16 median 381.1, spread 248.2..392.1 across boots 1-3). Fall-through: H2 (KV/scheduler
+settle) / H3 (lane-order) / H4 (co-tenancy). NEW measured constraints: no graph capture in any
+bench window (the first-use cost is lazy recipe compilation, paid inside the discard); TWO slow-pass
+signatures (15/16-uniform vs 1-straggler); discrete per-stream step levels (~26/~30/~41/~64 ms;
+@16-fast == @8-slow suggests a shared engine-state mode); MTP acceptance 1.86-2.00 in BOTH phases
+(not the confound); hl-smi utilization.memory is a static 68-69% floor on driver 1.24.1-b336d5e
+(NOT load-correlated; absolute GB/s not derivable from it - corpus anchor 2.45 TB/s HL-225
+aggregate, tier B). Evidence: snapshot perf-2026-12-20-session3.md; MLflow runs 843fd251 / b9bf6d93
+/ b141c041 / 7854e1a2 (experiment BN-001-batch-scaling, id 4). Evidence state: floor reproduced on
+3 boots in >=1 pass each - pending Reviewer (NOT self-marked CONFIRMED).

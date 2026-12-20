@@ -25,6 +25,7 @@
 | **BN-005** | Context gap: production `max_model_len` 32768 vs. 1M target (KV ~64 GiB/card at 32K×8seq) | HBM / serving | **CONFIRMED** as a gap | 1M context needs its own workstream (KV compression/offload) | [BN-005](BN-005-context-gap-32k-1m.md) |
 | **BN-006** | Boot-to-boot variance (−22/−30/+12 %) dominating config effects | measurement-infra | **CONFIRMED** | A measurement-infrastructure bottleneck, mitigated by protocol, not eliminated | [BN-006](BN-006-boot-to-boot-variance.md) |
 | **BN-007** | Accuracy-gate stack-state sensitivity (Q01 gate failure 97.5%; Q15 unresolved) | measurement-infra / serving | **SUSPECTED** (A5.7: **high priority**; blocks the largest available lever — the 0.5-pp accuracy gate; gate policy → same-boot A/B pairs) | Blocks the promotion criterion for every performance experiment; next action: Q15's exclusion sequence | [BN-007](BN-007-accuracy-gate-stack-state.md) |
+| **BN-008** | @8-aggregate multi-level instability (~105 cold / ~195 low-warm / ~260 high-warm tok/s; NOT lane-order) | serving / measurement-infra | **SUSPECTED** (opened S2026-12-20-03 after the pre-registered isolation arm measured @8 UNSTABLE in isolation: 103.0/105.3/260.5 across 3 passes on one fresh boot; escalated per the P1 kill criterion) | Corrupts every @8 claim until resolved; shares its mechanism space with the @16 band (H2/H3/H4) and bounds the 800 t/s @16 assessment | [BN-008](BN-008-aggregate-batch-instability.md) |
 
 ## Priority
 
@@ -38,3 +39,4 @@
 
 - **The ~119 tok/s single-stream "physics ceiling" is UNVERIFIED** (it is the EXP-PHYS dense-read assumption). It must not be stated as fact anywhere until BN-001's measurement resolves dense vs. sparse. See BN-001.
 - Add further entries from `EXPERIMENTS.md` and audits as they surface. Every status change must be evidence-linked (MLflow run ID / bench JSON path / log line / GaudiGrimoire citation).
+- **S2026-12-20-03 (Session 3, pending Reviewer):** P1 pre-warm run (4 boots, unchanged 32K reference). H1 REFUTED per pre-registered kill criterion - @16 first measured pass ~384 on 2/3 boots (392.1/380.1/249.2); 384 NOT adopted as a floor. The >=380 @16 band REPRODUCED (3/3 boots, kept-warm median 381.1, spread 248.2..392.1) - evidence state: reproduced-but-not-first-pass-deterministic. @8 UNSTABLE in isolation -> BN-008 opened. BN-001 + BN-006 details updated. Evidence: research/snapshots/perf-2026-12-20-session3.md; MLflow experiment 4, runs 843fd251 / b9bf6d93 / b141c041 / 7854e1a2.

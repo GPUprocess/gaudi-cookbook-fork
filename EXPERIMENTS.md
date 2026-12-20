@@ -4180,3 +4180,55 @@ server env was verified 0,1,2,3 via /proc/<pid>/environ).
 adcf5f40 (prod32k-boot1), 3503ea99 (prod32k-boot2), 7781e45f (repl-2a5a0d6-boot1),
 8bb71356 (baseline-boot2), 4a6d3d63 (baseline-boot3), d0be88e3 (baseline-boot4),
 27460ab5 (tp4-validation-boot1). Snapshot: research/snapshots/perf-2026-12-19.md.
+
+
+## S2026-12-20-03 - P1 PRE-WARM (H1 KILL/CONFIRM) + @8 ISOLATION (2026-12-20)
+
+**The experiment (P1 "keep-it", proposal research/proposals/session2-keepit-deterministic-prewarm.md,
+scored 6.85, pre-registered kill criteria):** 4 boots (3 pre-warm + 1 @8-isolation) on the 32K
+production reference config (unchanged; boot_prod32k.sh). Harness bench_s3.py (md5
+3c2450fab8e332d440acef64d3fae88e; legacy mode = the bench_baseline.py sequence, verbatim-verified;
+committed scripts/bench_s3.py). Numerics-neutral: NO env/config change; KV BF16 (owner-locked).
+
+**H1 REFUTED (per the pre-registered kill criterion):** the @16 FIRST measured pass after the
+discarded all-lane pre-warm reached the ~384 band on only 2/3 boots (392.1 / 380.1 / 249.2).
+384 is NOT adopted as a measured floor (no_new_baseline_while_confirming respected). Fall-through:
+H2 (KV/scheduler settle) / H3 (lane-order) / H4 (co-tenancy) re-open for the residual band-shift.
+
+**The ~380-392 @16 band REPRODUCED (measured):** reached in 3/3 boots (5/6 kept-warm passes >=380;
+kept-warm @16 median 381.1, spread 248.2..392.1). Per-boot raw (aggregate tok/s):
+boot1: bs1 38.3/38.6, @8 268.0/160.8, @16 392.1/248.2 (prewarm 104.6/130.1);
+boot2: bs1 37.5/37.4, @8 194.6/194.1, @16 380.1/387.1 (prewarm 72.1/144.4);
+boot3: bs1 36.7/37.2, @8 262.4/252.6, @16 249.2/382.0 (prewarm 104.1/131.1).
+
+**@8 ISOLATION (boot4, @8 FIRST on a fresh boot): 103.0 / 105.3 / 260.5 across 3 passes -> UNSTABLE
+in isolation -> ESCALATED to its own bottleneck entry (Register note).** The in-bench @8 decay is
+NOT a lane-order artifact. @8 shows multiple levels (≈105 cold / ≈195 low-warm / ≈260 high-warm);
+which level a boot lands in is NOT determined by the pre-warm - the same open mechanism as @16,
+now scoped to BOTH aggregate lanes. bs1 after the @8 lane: 38.7/38.4/39.1 (unaffected).
+
+**Mechanism constraints measured this session (narrow the H2/H3/H4 space):**
+(1) NO graph capture in any bench window (zero capture/compile lines; SKIP_WARMUP=true; the 19
+one-time decode + 6 prompt lazy warm-ups x8 workers fired inside the DISCARDED pre-warm by design -
+the ('decode',16,1,32) not-warmed-up warnings at 09:10:03Z in boot1). The first-use cost is LAZY
+RECIPE COMPILATION (no INFO log), not HPU-graph capture; it does NOT explain the residual band
+(boot3's slow first pass followed a fully pre-warmed engine).
+(2) TWO slow-pass signatures: boot1 p2 = 15/16 streams uniformly slow (~15.5 vs 24.7 t/s/str);
+boot3 p1 = ONE straggler (15.6) among 15 fast. Same aggregate (~249), different structure.
+(3) Discrete per-stream step-time levels: ~26 ms (bs1), ~30 ms (@8 fast), ~41 ms (@8 slow AND
+@16 fast), ~64 ms (@16 slow). @16-fast == @8-slow step time suggests a shared engine-state mode.
+(4) MTP acceptance NOT the confound: acceptance length 1.86-2.00 (of 2.0) in BOTH phases (boot1/2).
+(5) hl-smi utilization.memory is NOT load-correlated on driver 1.24.1-b336d5e: 68-69% at TRUE idle
+(AIP 0%) and under load alike. The Session-2 "69% HBM util" is a static floor reading; absolute
+GB/s CANNOT be derived from it. Corpus anchor: HL-225 HBM aggregate 2.45 TB/s (Intel whitepaper;
+the 2021 datasheet "2.45GB/sec" is a flagged units typo; libSynapse cost model 1945 GB/s tier C).
+Live mid-decode: AIP 22-27%, 130-169 W / 600 W, 1650 MHz pinned, 30-39 C, no NEW thermal
+violations - the slow state is NOT a hardware throttle.
+
+**MLflow:** experiment BN-001-batch-scaling (id 4): prewarm-boot1 843fd251e66f49c7b46766e51ffbe4c0,
+prewarm-boot2 b9bf6d93c1d0488cb3eae7dc16a4710d, prewarm-boot3 b141c0418473448aa9366cfca93c509d,
+isolation-boot1 7854e1a2701a461e8c825882fab1d98c (all FINISHED + read back; per-pass metrics,
+per-request token tags, instrument sweep tags; one _probe_shape_check REST-shape probe on boot1,
+documented). Snapshot: research/snapshots/perf-2026-12-20-session3.md. Artifacts:
+/data/glm53/s3_results/*.raw + serve_s3_boot{2,3,4}.log (boot1's log was truncated by the boot2
+launch; its evidence is reconstructed verbatim in s3_results/boot1_evidence_reconstructed.md).

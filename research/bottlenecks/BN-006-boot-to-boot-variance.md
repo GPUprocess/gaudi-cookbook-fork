@@ -30,3 +30,15 @@ Protocol mitigation: no numeric perf gain, but it makes every other claim trustw
 ## Measurement plan (to confirm / reduce)
 
 Run the same config on **≥3 boots**, report the **median + spread** (the spread *is* the uncertainty). **Correlate the spread with thermal/clock** (from the new monitoring) to identify the dominant source; if thermal, test a thermal throttle or fan policy; if clock throttling, test `power.max` / clock-limit settings.
+
+
+## Session-3 update (S2026-12-20-03, 2026-12-20) - @8 isolation arm: ESCALATION MEASURED
+
+The pre-registered @8 isolation arm (isolation-boot1: @8 FIRST on a fresh boot, no bs1/@16 before
+it) measured 103.0 / 105.3 / 260.5 aggregate tok/s across 3 passes - UNSTABLE in isolation. Per the
+P1 proposal kill criterion, the in-bench @8 decay is NOT a lane-order artifact and @8 aggregate is
+ESCALATED to its own open instability entry (Register note added). @8 has at least three levels
+(~105 cold / ~195 low-warm / ~260 high-warm); the landing level is not determined by the pre-warm
+nor by lane order. bs1 remained flat through every arm (36.7-39.1 across all 4 boots). The @16 band
+(~249 vs ~380-392) shares the same open mechanism space (H2/H3/H4). Evidence: snapshot
+perf-2026-12-20-session3.md; MLflow run 7854e1a2701a461e8c825882fab1d98c.
