@@ -4195,7 +4195,7 @@ discarded all-lane pre-warm reached the ~384 band on only 2/3 boots (392.1 / 380
 384 is NOT adopted as a measured floor (no_new_baseline_while_confirming respected). Fall-through:
 H2 (KV/scheduler settle) / H3 (lane-order) / H4 (co-tenancy) re-open for the residual band-shift.
 
-**The ~380-392 @16 band REPRODUCED (measured):** reached in 3/3 boots (5/6 kept-warm passes >=380;
+**The ~380-392 @16 band REPRODUCED (measured):** reached in 3/3 boots (4/6 kept-warm passes >=380;
 kept-warm @16 median 381.1, spread 248.2..392.1). Per-boot raw (aggregate tok/s):
 boot1: bs1 38.3/38.6, @8 268.0/160.8, @16 392.1/248.2 (prewarm 104.6/130.1);
 boot2: bs1 37.5/37.4, @8 194.6/194.1, @16 380.1/387.1 (prewarm 72.1/144.4);

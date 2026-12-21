@@ -7,7 +7,7 @@
 ## VERDICT (headline)
 
 - **H1 (pre-warm converts 384 into the floor) — REFUTED per the pre-registered kill criterion.** The @16 FIRST measured pass after the discarded all-lane pre-warm was in the ~384 band on only 2/3 boots (392.1, 380.1, **249.2**). A pre-warm does NOT guarantee the fast band on pass 1. **384 is NOT adopted as a measured floor** (no_new_baseline_while_confirming respected; nothing here is called a baseline).
-- **The ~380–392 @16 band is REPRODUCIBLE (measured):** it was reached in 3/3 boots (5/6 kept-warm @16 passes ≥ 380; kept-warm @16 median 381.1, spread 248.2..392.1). The band is real; the *deterministic trigger* is not the pre-warm.
+- **The ~380–392 @16 band is REPRODUCIBLE (measured):** it was reached in 3/3 boots (4/6 kept-warm @16 passes ≥ 380; kept-warm @16 median 381.1, spread 248.2..392.1). The band is real; the *deterministic trigger* is not the pre-warm.
 - **Fall-through (per proposal): H2 (KV/scheduler settle) / H3 (lane-order) / H4 (co-tenancy) re-opened** for the residual pass-to-pass band-shift. New measured constraints from this session (below) narrow the space.
 - **@8 isolation arm:** SEE BELOW (isolation-boot1) — lane-order vs real.
 
@@ -20,7 +20,7 @@
 | prewarm-boot3 | 36.7 / 37.2 | 262.4 / 252.6 | **249.2** / 382.0 | 104.1 | 131.1 |
 | isolation-boot1 (@8 FIRST) | 38.7/38.4/39.1 (after @8) | **103.0 / 105.3 / 260.5** (FIRST, no prior lanes) | n/a | n/a | n/a |
 
-Kept-warm medians (Selection rule per Reviewer C1: prewarm_* and discarded passes excluded): bs1 37.4 (36.7..38.6, 6 passes) · @8 varies by boot (214.4 / 194.3 / 257.5) · @16 381.1 across boots 1–3 (5 in-band passes; spread 248.2..392.1).
+Kept-warm medians (Selection rule per Reviewer C1: prewarm_* and discarded passes excluded): bs1 37.4 (36.7..38.6, 6 passes) · @8 varies by boot (214.4 / 194.3 / 257.5) · @16 381.1 across boots 1–3 (4 in-band passes; spread 248.2..392.1).
 
 ## Measured mechanism constraints (NEW, this session)
 
@@ -57,3 +57,7 @@ Kept-warm medians (Selection rule per Reviewer C1: prewarm_* and discarded passe
 - Every boot: smoke test "17*23" → 391 PASS; GLM-MTP-INIT ×8 in the boot log (plugin engaged, all workers).
 - One probe metric `_probe_shape_check=1` sits on prewarm-boot1 (REST-shape verification fired before the first bench; documented, not a measurement).
 - All 8 HPUs TP8+EP; KV BF16 (owner-locked); no env/config change vs the Session-2 baseline (numerics-neutral per P1); bench harness committed (scripts/bench_s3.py).
+
+**Offline structure test (2026-12-21, `scripts/test_bench_s3.py`; closes Reviewer F2/C3'):** prewarm 9 passes/80 API calls, isolate8 6/28, legacy 4/33 — ALL PASS (the prior child's verified run; the test file is committed in this records push).
+
+**Data-quality note (Reviewer C2'/F1, 2026-12-21 — recorded as-is; timestamps NOT re-logged):** prewarm-boot1's MLflow metric stamps are ~8.4 h post-hoc (17:36:32Z vs the 09:09–09:14Z bench window); boots 2–4 are compliant (+1–7 min after bench end). Values cross-check the archived raw (single stamp family, no duplicates) — the VALUES are sound; the boot-1 stamp provenance is not contemporaneous and was undocumented. Likely cause = delayed logging after the 17:12Z approval-resume (UNCONFIRMED — actor attribution is an owner item, same class as the open D6 anomaly; do NOT assert an actor). No number changes.
